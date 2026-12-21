@@ -8,6 +8,8 @@ const navLinks = [
   { href: "/shop/", label: "Shop" },
   { href: "/clearer-dogs-club/", label: "Club" },
 ];
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) => currentPath === href || currentPath.startsWith(href);
 ---
 
 <header
@@ -30,19 +32,26 @@ const navLinks = [
       />
     </a>
 
-    <ul class="hidden items-center gap-10 md:flex">
+    <ul class="hidden items-center gap-6 lg:flex xl:gap-10">
       {
         navLinks.map((link) => (
           <li>
             <a
               href={link.href}
-              target={link.external ? "_blank" : undefined}
-              rel={link.external ? "noopener noreferrer" : undefined}
-              class="caption group relative inline-block text-brand-primary/70 transition-colors hover:text-brand-primary"
+              aria-current={isActive(link.href) ? "page" : undefined}
+              class:list={[
+                "caption group relative inline-block py-2 transition-colors hover:text-brand-primary",
+                isActive(link.href)
+                  ? "text-brand-primary"
+                  : "text-brand-primary/70",
+              ]}
             >
               {link.label}
               <span
-                class="absolute -bottom-2 left-0 h-px w-0 bg-brand-accent transition-all duration-300 group-hover:w-full"
+                class:list={[
+                  "absolute bottom-0 left-0 h-px bg-brand-accent transition-all duration-300 group-hover:w-full",
+                  isActive(link.href) ? "w-full" : "w-0",
+                ]}
                 aria-hidden="true"
               />
             </a>
@@ -51,24 +60,24 @@ const navLinks = [
       }
     </ul>
 
-    <div class="hidden items-center gap-5 md:flex">
+    <div class="hidden items-center gap-5 lg:flex">
       <a
-        href="https://campbellk9s.com/contact/"
-          class="group inline-flex items-center gap-3 bg-brand-accent px-8 py-4 text-sm font-medium uppercase tracking-[0.18em] text-brand-primary transition-all duration-300 hover:bg-brand-bg"
+        href="/contact/"
+        class="group inline-flex items-center gap-3 bg-brand-accent px-6 py-4 text-sm font-medium uppercase tracking-[0.18em] text-brand-primary transition-all duration-300 hover:bg-brand-bg xl:px-8"
+      >
+        Contact Us
+        <span
+          class="inline-block transition-transform duration-300 group-hover:translate-x-1"
+          aria-hidden="true"
         >
-          Contact Us
-          <span
-            class="inline-block transition-transform duration-300 group-hover:translate-x-1"
-            aria-hidden="true"
-          >
-            &rarr;
-          </span>
-        </a>
+          &rarr;
+        </span>
+      </a>
     </div>
 
     <button
       type="button"
-      class="inline-flex items-center justify-center p-2 text-brand-primary md:hidden"
+      class="inline-flex h-11 w-11 items-center justify-center text-brand-primary lg:hidden"
       aria-label="Open menu"
       aria-expanded="false"
       aria-controls="mobile-menu"
@@ -92,28 +101,27 @@ const navLinks = [
 
   <div
     id="mobile-menu"
-    class="hidden border-t border-brand-primary/10 bg-brand-bg md:hidden"
+    class="hidden border-t border-brand-primary/10 bg-brand-bg lg:hidden"
     data-mobile-menu
   >
-    <ul class="space-y-1 px-6 py-6 sm:px-10">
+    <ul class="space-y-1 px-6 py-5 sm:px-10">
       {
         navLinks.map((link) => (
           <li>
             <a
               href={link.href}
-              target={link.external ? "_blank" : undefined}
-              rel={link.external ? "noopener noreferrer" : undefined}
-              class="caption block py-3 text-brand-primary/80 transition-colors hover:text-brand-accent"
+              aria-current={isActive(link.href) ? "page" : undefined}
+              class="caption flex min-h-11 items-center py-3 text-brand-primary/80 transition-colors hover:text-brand-accent-ink"
             >
               {link.label}
             </a>
           </li>
         ))
       }
-      <li class="pt-4">
+      <li class="pt-3">
         <a
           href="/contact/"
-          class="inline-flex items-center gap-2 bg-brand-primary px-5 py-3 text-[10px] font-medium uppercase tracking-[0.2em] text-brand-bg"
+          class="inline-flex min-h-11 items-center gap-2 bg-brand-primary px-5 py-3 text-[10px] font-medium uppercase tracking-[0.2em] text-brand-bg"
         >
           Contact Us &rarr;
         </a>
@@ -130,8 +138,24 @@ const navLinks = [
   );
   const menu = document.querySelector<HTMLElement>("[data-mobile-menu]");
 
+  const setOpen = (open: boolean) => {
+    menu?.classList.toggle("hidden", !open);
+    btn?.setAttribute("aria-expanded", String(open));
+    btn?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+
   btn?.addEventListener("click", () => {
-    const opened = menu?.classList.toggle("hidden") === false;
-    btn.setAttribute("aria-expanded", String(opened));
+    setOpen(menu?.classList.contains("hidden") ?? false);
+  });
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu && !menu.classList.contains("hidden")) {
+      setOpen(false);
+      btn?.focus();
+    }
   });
 </script>

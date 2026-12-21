@@ -5,6 +5,9 @@
   --color-brand-primary: #0f1c2e;
   --color-brand-bg: #faf9f6;
   --color-brand-accent: #b87333;
+  /* Accent text tokens: >=4.5:1 on light and dark brand surfaces */
+  --color-brand-accent-ink: #9c5a1e;
+  --color-brand-accent-light: #d99a52;
 
   /* Soft tonal helpers (derived, restrained) */
   --color-brand-ink: #1c2a3d;

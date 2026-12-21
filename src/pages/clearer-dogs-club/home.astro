@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 
 const siteUrl = "https://campbellk9s.com";
 const facebookGroupUrl = "https://www.facebook.com/groups/2537830806698266";
+const mattFacebookUrl = `${facebookGroupUrl}/user/1424892393`;
 const smsMessage =
   "I just signed into Clearer Dogs Club. Please add me to the private Facebook group.";
 const smsHref = `sms:5085589427?&body=${encodeURIComponent(smsMessage)}`;
@@ -11,6 +12,7 @@ const smsHref = `sms:5085589427?&body=${encodeURIComponent(smsMessage)}`;
 <Layout
   title="Clearer Dogs Club — Member Home | Campbell K9's"
   description="Member home for Clearer Dogs Club by Campbell K9s — private Facebook community, live Q&As, and video submissions."
+  robots="noindex, follow"
 >
   <section class="relative bg-brand-primary text-brand-bg">
     <div
@@ -121,6 +123,14 @@ const smsHref = `sms:5085589427?&body=${encodeURIComponent(smsMessage)}`;
                 adds everyone personally — if you're not in yet, text him
                 below and he'll take care of it.
               </p>
+              <a
+                href={mattFacebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.18em] text-brand-primary/70 transition-colors hover:text-brand-accent">
+                Add Matt Campbell as a Friend
+                <span aria-hidden="true"> &rarr;</span>
+              </a>
               <div class="mt-6 border-t border-brand-line pt-6">
                 <a
                   href={smsHref}

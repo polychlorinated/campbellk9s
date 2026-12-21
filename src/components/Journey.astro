@@ -12,8 +12,10 @@ const stages = [
       "We bring the dog into our home for one week. The work is not theatrical — it is daily, consistent, and built on what the dog already wants. You get a different animal back, and the language to keep them that way.",
     shot:
       "Quiet morning interior. Wool blanket on a wide-plank floor. A young dog in a sit-stay near a leather leash hanging on a hook. Soft window light, warm tones.",
+    alt: "A dog swimming during a training session",
     aspect: "4 / 5",
-    video: "/swimming-dog.mp4",
+    video: "/video/swimming-dog-960.mp4",
+    poster: "/video/swimming-dog-poster.webp",
   },
   {
     number: "02",
@@ -24,6 +26,7 @@ const stages = [
       "Once the foundation is there, the dog needs the world. Our pack walks move through woodland trails, open fields, and quiet conservation land. Off-leash where appropriate. Always supervised. Always with intent — and usually a little mud.",
     shot:
       "Wide aspect, overcast diffuse light. A small balanced pack of dogs moving through a New England forest trail in autumn. Trainer walking ahead, calm, off-leash.",
+    alt: "A pack of dogs walking with a trainer on a New England trail",
     aspect: "16 / 10",
     image: "/stage2-discovery-pack-walk.webp",
   },
@@ -36,6 +39,7 @@ const stages = [
       "This is the result: a dog who is safe off-leash, exercised in body and instinct, and calm enough to rejoin the family in whatever life looks like — guests at the door, errands around town, weekends away, or quiet evenings at home. Training becomes invisible; the life together becomes the point.",
     shot:
       "Late afternoon interior. A satisfied dog resting on a wool-blanketed bed, tired in the best way after a day with the pack. Soft window light, warm tones, a sense of completion.",
+    alt: "A dog resting calmly at home after a day with the pack",
     aspect: "4 / 5",
     image: "/stage1-foundation-dog-resting.webp",
   }
@@ -50,13 +54,13 @@ const stages = [
   <div class="mx-auto max-w-7xl px-6 py-28 sm:px-10 sm:py-36 lg:px-16 lg:py-44">
     <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-12">
       <div class="lg:col-span-5">
-        <p class="caption text-brand-accent">The Journey</p>
+        <p class="caption text-brand-accent-light">The Journey</p>
         <h2
           id="journey-heading"
           class="mt-6 text-balance font-serif text-4xl leading-[1.05] text-brand-bg sm:text-5xl lg:text-6xl"
         >
           Three stages of a <em
-            class="not-italic font-serif italic text-brand-accent"
+            class="not-italic font-serif italic text-brand-accent-light"
           >
             single relationship.
           </em>
@@ -86,7 +90,7 @@ const stages = [
                 {stage.image ? (
                   <img
                     src={stage.image}
-                    alt={stage.shot}
+                    alt={stage.alt}
                     class="w-full border border-brand-bg/15 object-cover"
                     style={`aspect-ratio: ${stage.aspect};`}
                     loading="lazy"
@@ -95,8 +99,9 @@ const stages = [
                 ) : stage.video ? (
                   <InlineVideo
                     src={stage.video}
+                    poster={stage.poster}
                     aspect={stage.aspect}
-                    ariaLabel={stage.shot}
+                    ariaLabel={stage.alt}
                     class="border-brand-bg/15"
                   />
                 ) : (
@@ -116,7 +121,7 @@ const stages = [
               >
                 <p
                   aria-hidden="true"
-                  class="font-serif text-7xl font-bold leading-none text-brand-accent sm:text-8xl"
+                  class="font-serif text-7xl font-bold leading-none text-brand-accent-light sm:text-8xl"
                 >
                   {stage.number}
                 </p>
@@ -130,7 +135,7 @@ const stages = [
                 <p class="mt-6 text-base leading-relaxed text-brand-bg/80 sm:text-lg">
                   {stage.body}
                 </p>
-                <p class="caption mt-8 text-brand-bg/45">
+                <p class="caption mt-8 text-brand-bg/60">
                   {stage.duration}
                 </p>
               </div>

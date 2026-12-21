@@ -1,8 +1,9 @@
 ---
-// Inline autoplay video block for replacing photography placeholders.
-
+// Inline video block. The poster paints immediately; playback starts only when
+// the video is near the viewport, saving bandwidth for below-fold media.
 interface Props {
   src: string;
+  poster?: string;
   aspect?: string;
   ariaLabel?: string;
   class?: string;
@@ -10,6 +11,7 @@ interface Props {
 
 const {
   src,
+  poster,
   aspect = "16 / 9",
   ariaLabel,
   class: className = "",
@@ -22,12 +24,58 @@ const {
     className,
   ]}
   style={`aspect-ratio: ${aspect};`}
-  autoplay
   muted
   loop
   playsinline
-  preload="metadata"
+  preload="none"
+  poster={poster}
   aria-label={ariaLabel}
+  data-lazy-video
 >
   <source src={src} type="video/mp4" />
 </video>
+
+<script>
+  const videos = Array.from(
+    document.querySelectorAll<HTMLVideoElement>("video[data-lazy-video]")
+  );
+
+  if (videos.length) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const connection = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+    const saveData =
+      Boolean(connection?.saveData) || /(^|-)2g$/.test(connection?.effectiveType ?? "");
+
+    if (reduceMotion || saveData) {
+      videos.forEach((video) => {
+        video.controls = true;
+      });
+    } else if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const video = entry.target as HTMLVideoElement;
+            if (entry.isIntersecting) {
+              video.play().catch(() => {
+                // Autoplay blocked — the poster stays in place.
+              });
+            } else if (!video.paused) {
+              video.pause();
+            }
+          }
+        },
+        { rootMargin: "200px 0px", threshold: 0.1 }
+      );
+
+      videos.forEach((video) => observer.observe(video));
+    } else {
+      videos.forEach((video) => {
+        video.controls = true;
+      });
+    }
+  }
+</script>

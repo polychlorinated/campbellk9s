@@ -34,8 +34,8 @@ const serviceAreas = [
 
 <footer class="bg-brand-primary text-brand-bg">
   <div class="mx-auto max-w-7xl px-6 pb-10 pt-24 sm:px-10 lg:px-16">
-    <div class="grid gap-x-12 gap-y-16 md:grid-cols-12">
-      <div class="md:col-span-5">
+    <div class="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-10">
+      <div class="min-w-0 md:col-span-2 lg:col-span-5">
         <img
           src="/ck9-blue-logo@2x.webp"
           alt="Campbell K9s"
@@ -48,8 +48,8 @@ const serviceAreas = [
         </p>
 
         <div class="mt-10 max-w-sm" data-footer-newsletter>
-          <p class="caption text-brand-accent">
-            Be the first to hear about our community!
+          <p class="caption text-brand-accent-light">
+            Field notes, pack updates, and community news.
           </p>
           <form
             class="mt-4 flex flex-col gap-3 sm:flex-row"
@@ -66,7 +66,7 @@ const serviceAreas = [
               autocomplete="email"
               required
               placeholder="Your email address"
-              class="w-full flex-1 border border-brand-bg/25 bg-brand-bg/10 px-4 py-3 text-sm text-brand-bg placeholder:text-brand-bg/40 focus:border-brand-accent focus:outline-none"
+              class="w-full flex-1 border border-brand-bg/25 bg-brand-bg/10 px-4 py-3 text-sm text-brand-bg placeholder:text-brand-bg/60 focus:border-brand-accent focus:outline-none"
               data-footer-newsletter-input
             />
             <button
@@ -90,7 +90,7 @@ const serviceAreas = [
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Campbell K9s on Instagram"
-            class="group inline-flex h-11 w-11 items-center justify-center border border-brand-bg/20 transition-colors hover:border-brand-accent hover:text-brand-accent"
+            class="group inline-flex h-11 w-11 items-center justify-center border border-brand-bg/20 transition-colors hover:border-brand-accent hover:text-brand-accent-light"
           >
             <SocialIcon channel="instagram" />
           </a>
@@ -99,7 +99,7 @@ const serviceAreas = [
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Campbell K9s on TikTok"
-            class="group inline-flex h-11 w-11 items-center justify-center border border-brand-bg/20 transition-colors hover:border-brand-accent hover:text-brand-accent"
+            class="group inline-flex h-11 w-11 items-center justify-center border border-brand-bg/20 transition-colors hover:border-brand-accent hover:text-brand-accent-light"
           >
             <SocialIcon channel="tiktok" />
           </a>
@@ -108,7 +108,7 @@ const serviceAreas = [
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Campbell K9s on Facebook"
-            class="group inline-flex h-11 w-11 items-center justify-center border border-brand-bg/20 transition-colors hover:border-brand-accent hover:text-brand-accent"
+            class="group inline-flex h-11 w-11 items-center justify-center border border-brand-bg/20 transition-colors hover:border-brand-accent hover:text-brand-accent-light"
           >
             <SocialIcon channel="facebook" />
           </a>
@@ -117,7 +117,7 @@ const serviceAreas = [
         <div class="mt-10">
           <a
             href="/clearer-dogs-club/login/"
-            class="inline-flex items-center gap-3 border border-brand-bg/25 px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-brand-bg transition-all duration-300 hover:border-brand-accent hover:text-brand-accent"
+            class="inline-flex items-center gap-3 border border-brand-bg/25 px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-brand-bg transition-all duration-300 hover:border-brand-accent hover:text-brand-accent-light"
           >
             Club Member Login
             <span aria-hidden="true">&rarr;</span>
@@ -125,8 +125,8 @@ const serviceAreas = [
         </div>
       </div>
 
-      <div class="md:col-span-3">
-        <h2 class="caption text-brand-bg/55">Service Area</h2>
+      <div class="min-w-0 lg:col-span-2">
+        <h2 class="caption text-brand-bg/60">Service Area</h2>
         <ul class="mt-5 space-y-2">
           {
             serviceAreas.map((a) => (
@@ -136,15 +136,15 @@ const serviceAreas = [
         </ul>
       </div>
 
-      <div class="md:col-span-2">
-        <h2 class="caption text-brand-bg/55">Explore</h2>
+      <div class="min-w-0 lg:col-span-2">
+        <h2 class="caption text-brand-bg/60">Explore</h2>
         <ul class="mt-5 space-y-3">
           {
             exploreLinks.map((l) => (
               <li>
                 <a
                   href={l.href}
-                  class="font-serif text-base transition-colors hover:text-brand-accent"
+                  class="font-serif text-base transition-colors hover:text-brand-accent-light"
                 >
                   {l.label}
                 </a>
@@ -154,18 +154,26 @@ const serviceAreas = [
         </ul>
       </div>
 
-      <div class="md:col-span-2">
-        <h2 class="caption text-brand-bg/55">Direct</h2>
+      <div class="min-w-0 lg:col-span-3">
+        <h2 class="caption text-brand-bg/60">Direct</h2>
         <ul class="mt-5 space-y-3 text-sm">
           <li>
             <a
               href="mailto:k9campbellmatt@gmail.com"
-              class="border-b border-brand-bg/20 pb-0.5 transition-colors hover:border-brand-accent hover:text-brand-accent"
+              class="break-words border-b border-brand-bg/20 pb-0.5 transition-colors hover:border-brand-accent hover:text-brand-accent-light"
             >
               k9campbellmatt@gmail.com
             </a>
           </li>
-          <li class="caption text-brand-bg/55">By Appointment</li>
+          <li>
+            <a
+              href="tel:+14014809471"
+              class="border-b border-brand-bg/20 pb-0.5 transition-colors hover:border-brand-accent hover:text-brand-accent-light"
+            >
+              (401) 480-9471
+            </a>
+          </li>
+          <li class="caption text-brand-bg/60">By Appointment</li>
         </ul>
       </div>
     </div>
@@ -175,7 +183,7 @@ const serviceAreas = [
     <div
       class="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"
     >
-      <p class="caption text-brand-bg/45">
+      <p class="caption text-brand-bg/60">
         &copy; {year} Campbell K9s &middot; All Rights Reserved
       </p>
       <ul class="flex items-center gap-8">
@@ -184,7 +192,7 @@ const serviceAreas = [
             <li>
               <a
                 href={l.href}
-                class="caption text-brand-bg/55 transition-colors hover:text-brand-accent"
+                class="caption text-brand-bg/55 transition-colors hover:text-brand-accent-light"
               >
                 {l.label}
               </a>
@@ -229,9 +237,9 @@ const serviceAreas = [
       });
       if (!res.ok) throw new Error("Request failed");
       wrap.innerHTML = `
-        <p class="caption text-brand-accent">You&rsquo;re on the list</p>
+        <p class="caption text-brand-accent-light">You&rsquo;re on the list</p>
         <p class="mt-2 font-serif text-lg leading-snug text-brand-bg">
-          We&rsquo;ll be in touch when the Clearer Dogs Community opens.
+          Look out for the next field note and pack update.
         </p>
       `;
     } catch {

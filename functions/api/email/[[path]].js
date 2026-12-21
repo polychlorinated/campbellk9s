@@ -18,6 +18,7 @@
 
 const SITE_URL = "https://campbellk9s.com";
 const FACEBOOK_GROUP_URL = "https://www.facebook.com/groups/2537830806698266";
+const MATT_FACEBOOK_URL = `${FACEBOOK_GROUP_URL}/user/1424892393`;
 const DEFAULT_FROM = "Clearer Dogs Club <club@campbellk9s.com>";
 const TWO_WEEKS_MS = 14 * 86400000;
 const TWO_DAYS_MS = 2 * 86400000;
@@ -96,6 +97,8 @@ Your gift includes:
 To start your membership, create your account here:
 ${SITE_URL}/clearer-dogs-club/login/?gift=${token}
 
+Tip: sign up with the same email address you use for Facebook — or add Matt Campbell as a friend: ${MATT_FACEBOOK_URL}
+
 Your ${termMonths}-month membership begins the day you create your account, so there's no rush — but we can't wait to meet your dog.
 
 Clearer communication. Better behavior. A better life with your dog.`;
@@ -140,6 +143,7 @@ const WELCOME_EMAIL = {
 
 You're all set. Here's how to get started:
 1. Join the private Facebook group: ${FACEBOOK_GROUP_URL}
+   Sign up with the same email address you use for Facebook — or add Matt Campbell as a friend: ${MATT_FACEBOOK_URL}
 2. Introduce yourself — tell us your dog's name, breed, age, and one thing you'd love to improve.
 3. Bring your questions to the live Q&As and send in videos any time.
 
@@ -167,6 +171,7 @@ Someone gifted you a ${termMonths}-month membership — it's now active through 
 
 Here's how to get started:
 1. Join the private Facebook group: ${FACEBOOK_GROUP_URL}
+   Sign up with the same email address you use for Facebook — or add Matt Campbell as a friend: ${MATT_FACEBOOK_URL}
 2. Introduce yourself — tell us your dog's name, breed, age, and one thing you'd love to improve.
 3. Bring your questions to the live Q&As and send in videos any time.
 

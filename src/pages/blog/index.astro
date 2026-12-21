@@ -7,22 +7,42 @@ import {
   postCategories,
   formatDate,
   getPostsUrl,
+  plainText,
 } from "../../lib/wordpress";
 
 const siteUrl = "https://campbellk9s.com";
 const wordpressPostsUrl = getPostsUrl();
 
 const posts = await getPosts();
+const blogGraph = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": `${siteUrl}/blog/#blog`,
+  url: `${siteUrl}/blog/`,
+  name: "Campbell K9s Journal",
+  description:
+    "Dog training field notes, observations, and stories from Campbell K9s in Greater Boston and Providence.",
+  publisher: { "@id": `${siteUrl}/#business` },
+  blogPost: posts.map((post) => ({
+    "@type": "BlogPosting",
+    headline: plainText(post.title.rendered),
+    url: `${siteUrl}/blog/${post.slug}/`,
+    datePublished: post.date,
+    dateModified: post.modified || post.date,
+  })),
+};
+const serializedBlog = JSON.stringify(blogGraph).replace(/</g, "\\u003c");
 ---
 
 <Layout
-  title="Campbell K9's Journal — Dog Training Field Notes & Stories"
-  description="Training insights, field notes, and stories from New England's most dedicated dog training practice."
+  title="Dog Training Field Notes & Stories | Campbell K9s"
+  description="Training insights, field notes, and stories from Campbell K9s, a quietly serious dog training practice in Greater Boston and Providence."
 >
+  <script type="application/ld+json" set:html={serializedBlog}></script>
   <section class="mx-auto max-w-7xl px-6 py-24 sm:px-10 sm:py-32 lg:px-16">
     <div class="mb-16">
       <div class="hairline mb-10"></div>
-      <span class="caption text-brand-accent">Field Notes</span>
+      <span class="caption text-brand-accent-ink">Field Notes</span>
       <h1 class="mt-4 font-serif text-5xl sm:text-6xl lg:text-7xl">
         The Journal
       </h1>
@@ -67,7 +87,7 @@ const posts = await getPosts();
                 <div class="mt-5 flex flex-1 flex-col">
                   <div class="flex items-center gap-4">
                     {cats.length > 0 && (
-                      <span class="caption text-brand-accent">
+                      <span class="caption text-brand-accent-ink">
                         {cats[0].name}
                       </span>
                     )}
@@ -78,7 +98,7 @@ const posts = await getPosts();
                   <h2 class="mt-3 font-serif text-2xl leading-snug">
                     <a
                       href={`${siteUrl}/blog/${post.slug}/`}
-                      class="transition-colors hover:text-brand-accent"
+                      class="transition-colors hover:text-brand-accent-ink"
                       set:html={post.title.rendered}
                     />
                   </h2>
@@ -88,7 +108,7 @@ const posts = await getPosts();
                   />
                   <a
                     href={`${siteUrl}/blog/${post.slug}/`}
-                    class="caption mt-5 inline-flex items-center gap-2 text-brand-accent transition-all hover:gap-3"
+                    class="caption mt-5 inline-flex items-center gap-2 text-brand-accent-ink transition-all hover:gap-3"
                   >
                     Read More <span aria-hidden="true">&rarr;</span>
                   </a>
@@ -123,11 +143,16 @@ const posts = await getPosts();
         return element;
       };
 
-      fetch(wordpressPostsUrl, {
-        headers: { Accept: "application/json" },
-        cache: "no-store",
-        signal: AbortSignal.timeout(8000),
-      })
+      // The build renders every post server-side. Only fetch at runtime when
+      // the build had no posts to show, so normal visits make zero CMS calls.
+      if (grid.children.length > 0) {
+        status?.classList.add("hidden");
+      } else {
+        fetch(wordpressPostsUrl, {
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+          signal: AbortSignal.timeout(8000),
+        })
         .then((response) => {
           if (!response.ok) throw new Error(`WordPress returned ${response.status}`);
           return response.json();
@@ -180,7 +205,7 @@ const posts = await getPosts();
             meta.className = "flex items-center gap-4";
             if (category) {
               const categoryLabel = addText(document.createElement("span"), category);
-              categoryLabel.className = "caption text-brand-accent";
+              categoryLabel.className = "caption text-brand-accent-ink";
               meta.append(categoryLabel);
             }
             const date = addText(
@@ -201,7 +226,7 @@ const posts = await getPosts();
               decodeText(post.title?.rendered || "Untitled")
             );
             titleLink.href = href;
-            titleLink.className = "transition-colors hover:text-brand-accent";
+            titleLink.className = "transition-colors hover:text-brand-accent-ink";
             heading.append(titleLink);
 
             const excerpt = addText(
@@ -213,7 +238,7 @@ const posts = await getPosts();
             const readMore = addText(document.createElement("a"), "Read More →");
             readMore.href = href;
             readMore.className =
-              "caption mt-5 inline-flex items-center gap-2 text-brand-accent transition-all hover:gap-3";
+              "caption mt-5 inline-flex items-center gap-2 text-brand-accent-ink transition-all hover:gap-3";
 
             content.append(meta, heading, excerpt, readMore);
             article.append(imageLink, content);
@@ -231,6 +256,7 @@ const posts = await getPosts();
             status?.classList.add("hidden");
           }
         });
+      }
     }
   </script>
 </Layout>

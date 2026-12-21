@@ -1,6 +1,36 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
+const siteUrl = "https://campbellk9s.com";
+const serviceGraph = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${siteUrl}/dog-sitting-rhode-island/#service`,
+  name: "Overnight Dog Boarding and Pet Sitting",
+  serviceType: "Dog Boarding",
+  url: `${siteUrl}/dog-sitting-rhode-island/`,
+  description:
+    "Overnight boarding in Rhode Island for dogs who thrive in a calm, structured environment. Starting at $125 per night. Limited spots, by reservation, for dogs we know or have evaluated.",
+  provider: { "@id": `${siteUrl}/#business` },
+  areaServed: [
+    { "@type": "City", name: "Providence", containedInPlace: "Rhode Island" },
+    { "@type": "City", name: "Newport", containedInPlace: "Rhode Island" },
+    { "@type": "City", name: "Westerly", containedInPlace: "Rhode Island" },
+    { "@type": "State", name: "Rhode Island" },
+    { "@type": "State", name: "Massachusetts" },
+  ],
+  offers: {
+    "@type": "Offer",
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      minPrice: "125",
+      priceCurrency: "USD",
+    },
+    url: `${siteUrl}/contact/?goal=pet-sitting`,
+  },
+};
+const serializedServiceGraph = JSON.stringify(serviceGraph).replace(/</g, "\\u003c");
+
 const features = [
   {
     title: "In-Home Environment",
@@ -26,9 +56,11 @@ const features = [
 ---
 
 <Layout
-  title="Dog Sitting & Overnight Boarding in Rhode Island — Campbell K9s"
-  description="Premium overnight dog boarding and sitting in Rhode Island. Your dog stays in a calm, structured home environment with trainers who know them."
+  title="Overnight Dog Boarding in Rhode Island | Campbell K9s"
+  description="Overnight dog boarding and sitting in Rhode Island. Your dog stays in our calm, structured home with trainers who know them. From $125/night."
 >
+  <script type="application/ld+json" set:html={serializedServiceGraph}></script>
+
   <!-- Page header -->
   <section class="relative bg-brand-primary text-brand-bg">
     <span
@@ -43,12 +75,12 @@ const features = [
     <div
       class="mx-auto max-w-7xl px-6 pb-24 pt-20 sm:px-10 sm:pb-28 sm:pt-24 lg:px-16 lg:pb-32 lg:pt-28"
     >
-      <p class="caption text-brand-accent">Boarding</p>
+      <p class="caption text-brand-accent-light">Boarding</p>
       <h1
         class="mt-7 max-w-4xl text-balance font-serif text-[clamp(2.5rem,6vw,6rem)] font-bold leading-[0.96] text-brand-bg"
       >
         Sitting where your dog
-        <span class="italic text-brand-accent">feels at home.</span>
+        <span class="italic text-brand-accent-light">feels at home.</span>
       </h1>
       <p class="mt-7 max-w-xl text-base leading-relaxed text-brand-bg/70 sm:text-lg">
         Overnight boarding in Rhode Island for dogs who thrive in a calm,
@@ -63,13 +95,13 @@ const features = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-4">
-          <p class="caption text-brand-accent">What to Expect</p>
+          <p class="caption text-brand-accent-ink">What to Expect</p>
           <h2
             id="boarding-heading"
             class="mt-6 text-balance font-serif text-4xl leading-[1.05] sm:text-5xl"
           >
             A better kind of
-            <span class="italic text-brand-accent">overnight stay.</span>
+            <span class="italic text-brand-accent-ink">overnight stay.</span>
           </h2>
         </div>
         <div class="lg:col-span-8">
@@ -99,7 +131,7 @@ const features = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-4">
-          <p class="caption text-brand-accent">Requirements</p>
+          <p class="caption text-brand-accent-light">Requirements</p>
           <div class="mt-6 hairline max-w-[3rem] bg-brand-bg/20"></div>
         </div>
         <div class="lg:col-span-8">
@@ -114,7 +146,7 @@ const features = [
               Priority goes to bootcamp graduates and established clients. If we
               have not worked with your dog before, we may ask for a brief
               evaluation before confirming a reservation. Learn more about the{" "}
-              <a href="/dog-board-and-train-bootcamp/" class="underline decoration-brand-bg/40 underline-offset-4 transition-colors hover:text-brand-accent">board and train bootcamp</a>{" "}
+              <a href="/dog-board-and-train-bootcamp/" class="underline decoration-brand-bg/40 underline-offset-4 transition-colors hover:text-brand-accent-light">board and train bootcamp</a>{" "}
               that puts dogs on the priority list.
             </p>
           </div>
@@ -129,10 +161,10 @@ const features = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-7">
-          <p class="caption text-brand-accent">Reserve</p>
+          <p class="caption text-brand-accent-ink">Reserve</p>
           <h2 class="mt-6 max-w-xl text-balance font-serif text-4xl leading-[1.05] sm:text-5xl">
             Spots fill quickly
-            <span class="italic text-brand-accent">around holidays.</span>
+            <span class="italic text-brand-accent-ink">around holidays.</span>
           </h2>
         </div>
         <div class="flex flex-col justify-center lg:col-span-5">

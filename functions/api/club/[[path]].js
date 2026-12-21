@@ -16,6 +16,7 @@
 
 const SITE_URL = "https://campbellk9s.com";
 const FACEBOOK_GROUP_URL = "https://www.facebook.com/groups/2537830806698266";
+const MATT_FACEBOOK_URL = `${FACEBOOK_GROUP_URL}/user/1424892393`;
 const FOUNDING_CUTOFF_MS = Date.parse("2027-01-01T08:00:00.000Z");
 const DEFAULT_ADMIN_EMAILS = [
   "andrew@polychlorinated.com",
@@ -213,6 +214,7 @@ Someone gifted you a ${termMonths}-month membership — it's now active through 
 
 Here's how to get started:
 1. Join the private Facebook group: ${FACEBOOK_GROUP_URL}
+   Sign up with the same email address you use for Facebook — or add Matt Campbell as a friend: ${MATT_FACEBOOK_URL}
 2. Introduce yourself — tell us your dog's name, breed, age, and one thing you'd love to improve.
 3. Bring your questions to the live Q&As and send in videos any time.
 

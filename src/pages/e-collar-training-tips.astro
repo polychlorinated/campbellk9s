@@ -1,6 +1,90 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
+const siteUrl = "https://campbellk9s.com";
+const howToSteps = [
+  {
+    title: "Build the foundation first",
+    text: "Teach sit, down, place, recall, and leash manners before introducing the collar. A dog who does not understand a command in a quiet room is not ready to hear it at a distance.",
+  },
+  {
+    title: "Fit the collar and find the lowest level",
+    text: "Check the fit, then find the lowest level your dog notices without yelping, cowering, or stress. The right level is felt, not feared.",
+  },
+  {
+    title: "Condition the sensation to a known command",
+    text: "Pair the lowest reliable level with a command your dog already knows, such as recall or place. Reward the correct response. Repeat until your dog understands what the sensation means and how to turn it off.",
+  },
+  {
+    title: "Practice in low-distraction places",
+    text: "Start indoors or in a quiet yard. Ask for known behaviors, mark and reward them, and keep sessions short. Add distance and distractions only when your dog stays relaxed.",
+  },
+  {
+    title: "Proof gradually and stop if stress appears",
+    text: "Move to trails and open ground in small steps. If your dog looks worried or stops responding, lower the difficulty or the level and rebuild the foundation. The collar extends communication; it does not replace training.",
+  },
+];
+const eCollarFaqs = [
+  {
+    question: "How do you train a dog with an electric collar?",
+    answer:
+      "Start with basic obedience and a clear relationship, then condition the collar to a known command at the lowest level your dog notices. Practice in low-distraction places before adding distance, and stop if your dog shows stress.",
+  },
+  {
+    question: "When should you start e-collar training?",
+    answer:
+      "Introduce an e-collar after your dog understands basic commands and can respond in a quiet setting. Conditioning comes before off-leash work, and a professional should guide the process if you are new to remote collars.",
+  },
+  {
+    question: "What e-collar level should you use?",
+    answer:
+      "Use the lowest level your dog notices and can respond to without yelping, cowering, or stress. A level that causes fear is too high, and a missing foundation is often the real problem.",
+  },
+  {
+    question: "Can an e-collar replace basic obedience training?",
+    answer:
+      "No. An e-collar does not replace relationship, structure, or basic obedience. It extends communication once those foundations are solid.",
+  },
+  {
+    question: "Should a professional introduce the e-collar?",
+    answer:
+      "If you are new to e-collars, work with a professional before putting one on your dog. Timing, level selection, and conditioning matter more than the brand of collar.",
+  },
+];
+const eCollarGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "@id": `${siteUrl}/e-collar-training-tips/#howto`,
+      name: "How to train a dog with an electric collar",
+      description:
+        "A step-by-step process for conditioning and using an e-collar ethically, with foundation work, low levels, and gradual proofing.",
+      url: `${siteUrl}/e-collar-training-tips/`,
+      step: howToSteps.map((step, index) => ({
+        "@type": "HowToStep",
+        position: index + 1,
+        name: step.title,
+        text: step.text,
+        url: `${siteUrl}/e-collar-training-tips/#step-${index + 1}`,
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${siteUrl}/e-collar-training-tips/#faq`,
+      mainEntity: eCollarFaqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
+};
+const serializedECollarGraph = JSON.stringify(eCollarGraph).replace(/</g, "\\u003c");
+
 const principles = [
   {
     title: "It is a communication tool, not a punishment device.",
@@ -26,9 +110,11 @@ const principles = [
 ---
 
 <Layout
-  title="E-Collar Training Tips & Best Practices — Campbell K9s"
+  title="E-Collar Training Tips & Best Practices | Campbell K9s"
   description="Ethical e-collar training tips from Campbell K9s. Learn how modern remote collars work, when they are appropriate, and why conditioning must come first."
 >
+  <script type="application/ld+json" set:html={serializedECollarGraph}></script>
+
   <!-- Page header -->
   <section class="relative bg-brand-primary text-brand-bg">
     <span
@@ -43,12 +129,12 @@ const principles = [
     <div
       class="mx-auto max-w-7xl px-6 pb-24 pt-20 sm:px-10 sm:pb-28 sm:pt-24 lg:px-16 lg:pb-32 lg:pt-28"
     >
-      <p class="caption text-brand-accent">Tools</p>
+      <p class="caption text-brand-accent-light">Tools</p>
       <h1
         class="mt-7 max-w-4xl text-balance font-serif text-[clamp(2.5rem,6vw,6rem)] font-bold leading-[0.96] text-brand-bg"
       >
         E-collar training:
-        <span class="italic text-brand-accent">clarity at a distance.</span>
+        <span class="italic text-brand-accent-light">clarity at a distance.</span>
       </h1>
       <p class="mt-7 max-w-xl text-base leading-relaxed text-brand-bg/70 sm:text-lg">
         Remote collars are controversial for good reason. Used poorly, they
@@ -63,13 +149,13 @@ const principles = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-4">
-          <p class="caption text-brand-accent">Best Practices</p>
+          <p class="caption text-brand-accent-ink">Best Practices</p>
           <h2
             id="principles-heading"
             class="mt-6 text-balance font-serif text-4xl leading-[1.05] sm:text-5xl"
           >
             Four rules for
-            <span class="italic text-brand-accent">ethical use.</span>
+            <span class="italic text-brand-accent-ink">ethical use.</span>
           </h2>
         </div>
         <div class="lg:col-span-8">
@@ -78,7 +164,7 @@ const principles = [
               principles.map((item, i) => (
                 <div class="grid gap-6 border-b border-brand-line pb-12 sm:grid-cols-12">
                   <div class="sm:col-span-3">
-                    <p class="caption text-brand-primary/45">0{i + 1}</p>
+                    <p class="caption text-brand-primary/65">0{i + 1}</p>
                   </div>
                   <div class="sm:col-span-9">
                     <h3 class="font-serif text-2xl leading-tight text-brand-primary">
@@ -97,13 +183,81 @@ const principles = [
     </div>
   </section>
 
+  <!-- How-to -->
+  <section
+    id="how-to"
+    class="relative bg-brand-bg"
+    aria-labelledby="how-to-heading"
+  >
+    <div class="hairline mx-auto max-w-7xl"></div>
+    <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
+      <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
+        <div class="lg:col-span-4">
+          <p class="caption text-brand-accent-ink">How It Works</p>
+          <h2
+            id="how-to-heading"
+            class="mt-6 text-balance font-serif text-4xl leading-[1.05] sm:text-5xl"
+          >
+            How to train a dog with an
+            <span class="italic text-brand-accent-ink">electric collar.</span>
+          </h2>
+          <p class="mt-6 max-w-sm text-base leading-relaxed text-brand-primary/75">
+            The steps below match how we introduce remote collars at Campbell K9s.
+            The order matters more than the gear.
+          </p>
+        </div>
+        <div class="lg:col-span-8">
+          <ol class="space-y-12">
+            {
+              howToSteps.map((step, index) => (
+                <li
+                  id={`step-${index + 1}`}
+                  class="grid gap-4 border-b border-brand-line pb-10 sm:grid-cols-12 sm:gap-6"
+                >
+                  <div class="sm:col-span-2">
+                    <p class="caption text-brand-primary/65">Step 0{index + 1}</p>
+                  </div>
+                  <div class="sm:col-span-10">
+                    <h3 class="font-serif text-2xl leading-tight text-brand-primary">
+                      {step.title}
+                    </h3>
+                    <p class="mt-4 text-base leading-relaxed text-brand-primary/75 sm:text-lg">
+                      {step.text}
+                    </p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="mt-8 max-w-2xl text-base leading-relaxed text-brand-primary/75">
+            Ready to build the foundation first? Learn about our
+            <a
+              href="/dog-board-and-train-bootcamp/"
+              class="underline decoration-brand-primary/25 underline-offset-4 transition-colors hover:text-brand-accent-ink"
+            >
+              Board & Train Bootcamp
+            </a>
+            and
+            <a
+              href="/dog-behavior-modification/"
+              class="underline decoration-brand-primary/25 underline-offset-4 transition-colors hover:text-brand-accent-ink"
+            >
+              behavior modification
+            </a>
+            programs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- When to seek help -->
   <section class="relative bg-brand-primary text-brand-bg">
     <div class="hairline mx-auto max-w-7xl bg-brand-bg/10"></div>
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-4">
-          <p class="caption text-brand-accent">Guidance</p>
+          <p class="caption text-brand-accent-light">Guidance</p>
           <div class="mt-6 hairline max-w-[3rem] bg-brand-bg/20"></div>
         </div>
         <div class="lg:col-span-8">
@@ -124,16 +278,60 @@ const principles = [
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section
+    id="faq"
+    class="relative bg-brand-bg"
+    aria-labelledby="faq-heading"
+  >
+    <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
+      <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
+        <div class="lg:col-span-4">
+          <p class="caption text-brand-accent-ink">Common Questions</p>
+          <h2
+            id="faq-heading"
+            class="mt-6 text-balance font-serif text-4xl leading-[1.05] sm:text-5xl"
+          >
+            E-collar questions,
+            <span class="italic text-brand-accent-ink">answered directly.</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-8">
+          <div class="space-y-0">
+            {
+              eCollarFaqs.map((faq) => (
+                <details class="group border-b border-brand-line">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left font-serif text-xl leading-snug text-brand-primary transition-colors hover:text-brand-accent-ink sm:text-2xl">
+                    {faq.question}
+                    <span
+                      class="inline-flex h-7 w-7 shrink-0 items-center justify-center border border-brand-primary/20 text-brand-primary/65 transition-all group-open:rotate-45 group-open:border-brand-accent group-open:text-brand-accent-ink"
+                      aria-hidden="true"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p class="max-w-2xl pb-8 text-base leading-relaxed text-brand-primary/75 sm:text-lg">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section class="relative bg-brand-bg">
     <div class="hairline mx-auto max-w-7xl"></div>
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-7">
-          <p class="caption text-brand-accent">Questions?</p>
+          <p class="caption text-brand-accent-ink">Questions?</p>
           <h2 class="mt-6 max-w-xl text-balance font-serif text-4xl leading-[1.05] sm:text-5xl">
             Get honest guidance
-            <span class="italic text-brand-accent">before you buy.</span>
+            <span class="italic text-brand-accent-ink">before you buy.</span>
           </h2>
         </div>
         <div class="flex flex-col justify-center lg:col-span-5">

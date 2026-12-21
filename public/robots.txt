@@ -1,6 +1,6 @@
-# Campbell K9s — search & AI crawler access policy
-# Everyone is welcome by default; the explicit groups below
-# document first-class access for search and AI engines.
+# Campbell K9s — search & AI search crawler access policy
+# Search engines and AI search assistants are welcome.
+# Cloudflare's managed robots.txt policy controls AI training crawlers at the edge.
 
 User-agent: *
 Allow: /
@@ -12,17 +12,14 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-# AI search & assistants (explicitly invited)
+# AI search & answer engines
 User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: GPTBot
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: Claude-SearchBot
 Allow: /
 
 Sitemap: https://campbellk9s.com/sitemap-index.xml

@@ -1,6 +1,31 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
+const siteUrl = "https://campbellk9s.com";
+const serviceGraph = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${siteUrl}/dog-board-and-train-bootcamp/#service`,
+  name: "Board & Train Bootcamp",
+  serviceType: "Dog Board and Train",
+  url: `${siteUrl}/dog-board-and-train-bootcamp/`,
+  description:
+    "One week in residence with our family and pack. Daily training, real-world proofing, and an owner transfer session so the progress lasts.",
+  provider: { "@id": `${siteUrl}/#business` },
+  areaServed: [
+    { "@type": "City", name: "Boston", containedInPlace: "Massachusetts" },
+    { "@type": "City", name: "Providence", containedInPlace: "Rhode Island" },
+    { "@type": "City", name: "Newport", containedInPlace: "Rhode Island" },
+  ],
+  offers: {
+    "@type": "Offer",
+    price: "2500",
+    priceCurrency: "USD",
+    url: `${siteUrl}/contact/?goal=bootcamp`,
+  },
+};
+const serializedServiceGraph = JSON.stringify(serviceGraph).replace(/</g, "\\u003c");
+
 const curriculum = [
   {
     title: "Foundation & Calmness",
@@ -26,9 +51,11 @@ const curriculum = [
 ---
 
 <Layout
-  title="Dog Board & Train Bootcamp — Campbell K9s"
-  description="A two-to-four-week in-residence bootcamp for dogs across Greater Boston and Providence. Build calmness, off-leash reliability, and a better relationship."
+  title="Board & Train Bootcamp in Boston & Providence | Campbell K9s"
+  description="A one-week in-residence dog bootcamp for Greater Boston and Providence. Daily training, off-leash reliability, and an owner transfer session."
 >
+  <script type="application/ld+json" set:html={serializedServiceGraph}></script>
+
   <!-- Page header -->
   <section class="relative bg-brand-primary text-brand-bg">
     <span
@@ -43,12 +70,12 @@ const curriculum = [
     <div
       class="mx-auto max-w-7xl px-6 pb-24 pt-20 sm:px-10 sm:pb-28 sm:pt-24 lg:px-16 lg:pb-32 lg:pt-28"
     >
-      <p class="caption text-brand-accent">Board & Train</p>
+      <p class="caption text-brand-accent-light">Board & Train</p>
       <h1
         class="mt-7 max-w-4xl text-balance font-serif text-[clamp(2.5rem,6vw,6rem)] font-bold leading-[0.96] text-brand-bg"
       >
         A bootcamp that sends home
-        <span class="italic text-brand-accent">a different dog.</span>
+        <span class="italic text-brand-accent-light">a different dog.</span>
       </h1>
       <p class="mt-7 max-w-xl text-base leading-relaxed text-brand-bg/70 sm:text-lg">
         One week in residence with our family and pack. Daily training,
@@ -62,13 +89,13 @@ const curriculum = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-4">
-          <p class="caption text-brand-accent">The Program</p>
+          <p class="caption text-brand-accent-ink">The Program</p>
           <h2
             id="curriculum-heading"
             class="mt-6 text-balance font-serif text-4xl leading-[1.05] sm:text-5xl"
           >
             Four pillars of
-            <span class="italic text-brand-accent">the work.</span>
+            <span class="italic text-brand-accent-ink">the work.</span>
           </h2>
         </div>
         <div class="lg:col-span-8">
@@ -77,7 +104,7 @@ const curriculum = [
               curriculum.map((item, i) => (
                 <div class="grid gap-6 border-b border-brand-line pb-12 sm:grid-cols-12">
                   <div class="sm:col-span-3">
-                    <p class="caption text-brand-primary/45">0{i + 1}</p>
+                    <p class="caption text-brand-primary/65">0{i + 1}</p>
                     <h3 class="mt-2 font-serif text-2xl leading-tight text-brand-primary">
                       {item.title}
                     </h3>
@@ -102,7 +129,7 @@ const curriculum = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-4">
-          <p class="caption text-brand-accent">Details</p>
+          <p class="caption text-brand-accent-light">Details</p>
           <div class="mt-6 hairline max-w-[3rem] bg-brand-bg/20"></div>
         </div>
         <div class="lg:col-span-8">
@@ -134,7 +161,7 @@ const curriculum = [
               <p class="mt-4 text-base leading-relaxed text-brand-bg/75">
                 After bootcamp, graduates are eligible for adventure hikes and
                 ongoing support. Many families also book hourly sessions for
-                fine-tuning at home. See our <a href="/faqs/" class="underline decoration-brand-bg/40 underline-offset-4 transition-colors hover:text-brand-accent">frequently asked questions</a> for payment plans and follow-up details.
+                fine-tuning at home. See our <a href="/faqs/" class="underline decoration-brand-bg/40 underline-offset-4 transition-colors hover:text-brand-accent-light">frequently asked questions</a> for payment plans and follow-up details.
               </p>
             </div>
             <div>
@@ -158,10 +185,10 @@ const curriculum = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-7">
-          <p class="caption text-brand-accent">Ready to begin?</p>
+          <p class="caption text-brand-accent-ink">Ready to begin?</p>
           <h2 class="mt-6 max-w-xl text-balance font-serif text-4xl leading-[1.05] sm:text-5xl">
             Space is limited
-            <span class="italic text-brand-accent">by appointment.</span>
+            <span class="italic text-brand-accent-ink">by appointment.</span>
           </h2>
         </div>
         <div class="flex flex-col justify-center lg:col-span-5">

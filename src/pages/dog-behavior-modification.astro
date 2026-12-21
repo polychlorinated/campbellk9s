@@ -1,6 +1,25 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
+const siteUrl = "https://campbellk9s.com";
+const serviceGraph = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${siteUrl}/dog-behavior-modification/#service`,
+  name: "Dog Behavior Modification",
+  serviceType: "Dog Behavior Modification",
+  url: `${siteUrl}/dog-behavior-modification/`,
+  description:
+    "Behavior modification is not about suppression. It is about understanding why a dog responds the way they do, then building a new emotional baseline through structure, leadership, and careful practice.",
+  provider: { "@id": `${siteUrl}/#business` },
+  areaServed: [
+    { "@type": "City", name: "Boston", containedInPlace: "Massachusetts" },
+    { "@type": "City", name: "Providence", containedInPlace: "Rhode Island" },
+    { "@type": "City", name: "Newport", containedInPlace: "Rhode Island" },
+  ],
+};
+const serializedServiceGraph = JSON.stringify(serviceGraph).replace(/</g, "\\u003c");
+
 const behaviors = [
   {
     title: "Reactivity",
@@ -26,9 +45,11 @@ const behaviors = [
 ---
 
 <Layout
-  title="Dog Behavior Modification — Campbell K9s"
+  title="Dog Behavior Modification | Campbell K9s"
   description="Professional behavior modification for reactivity, aggression, anxiety, and resource guarding across Greater Boston and Providence."
 >
+  <script type="application/ld+json" set:html={serializedServiceGraph}></script>
+
   <!-- Page header -->
   <section class="relative bg-brand-primary text-brand-bg">
     <span
@@ -43,12 +64,12 @@ const behaviors = [
     <div
       class="mx-auto max-w-7xl px-6 pb-24 pt-20 sm:px-10 sm:pb-28 sm:pt-24 lg:px-16 lg:pb-32 lg:pt-28"
     >
-      <p class="caption text-brand-accent">Behavior</p>
+      <p class="caption text-brand-accent-light">Behavior</p>
       <h1
         class="mt-7 max-w-4xl text-balance font-serif text-[clamp(2.5rem,6vw,6rem)] font-bold leading-[0.96] text-brand-bg"
       >
         Change the behavior
-        <span class="italic text-brand-accent">from the inside out.</span>
+        <span class="italic text-brand-accent-light">from the inside out.</span>
       </h1>
       <p class="mt-7 max-w-xl text-base leading-relaxed text-brand-bg/70 sm:text-lg">
         Behavior modification is not about suppression. It is about understanding
@@ -63,13 +84,13 @@ const behaviors = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-4">
-          <p class="caption text-brand-accent">What We Address</p>
+          <p class="caption text-brand-accent-ink">What We Address</p>
           <h2
             id="behaviors-heading"
             class="mt-6 text-balance font-serif text-4xl leading-[1.05] sm:text-5xl"
           >
             Behaviors we
-            <span class="italic text-brand-accent">unravel.</span>
+            <span class="italic text-brand-accent-ink">unravel.</span>
           </h2>
         </div>
         <div class="lg:col-span-8">
@@ -99,7 +120,7 @@ const behaviors = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-4">
-          <p class="caption text-brand-accent">Our Approach</p>
+          <p class="caption text-brand-accent-light">Our Approach</p>
           <div class="mt-6 hairline max-w-[3rem] bg-brand-bg/20"></div>
         </div>
         <div class="lg:col-span-8">
@@ -131,17 +152,17 @@ const behaviors = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-7">
-          <p class="caption text-brand-accent">Ready for help?</p>
+          <p class="caption text-brand-accent-ink">Ready for help?</p>
           <h2 class="mt-6 max-w-xl text-balance font-serif text-4xl leading-[1.05] sm:text-5xl">
             Tell us what you're seeing.
-            <span class="italic text-brand-accent">We'll be direct.</span>
+            <span class="italic text-brand-accent-ink">We'll be direct.</span>
           </h2>
         </div>
         <div class="flex flex-col justify-center lg:col-span-5">
           <p class="text-base leading-relaxed text-brand-primary/70 sm:text-lg">
             Our lead trainer will write back within twenty-four hours with honest
             guidance on whether bootcamp, hourly sessions, or another path is the
-            right fit. Read more about <a href="/dog-aggression-training-tips/" class="underline decoration-brand-primary/30 underline-offset-4 transition-colors hover:text-brand-accent">aggression in dogs</a> before you reach out.
+            right fit. Read more about <a href="/dog-aggression-training-tips/" class="underline decoration-brand-primary/30 underline-offset-4 transition-colors hover:text-brand-accent-ink">aggression in dogs</a> before you reach out.
           </p>
           <div class="mt-10">
             <a

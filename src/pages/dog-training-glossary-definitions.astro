@@ -15,7 +15,7 @@ const terms = [
   {
     term: "Behavior Modification",
     definition:
-      "A structured program to change unwanted behaviors by addressing their underlying emotional causes (like fear or anxiety) and reinforcing positive alternatives.",
+      "A structured program to change unwanted behaviors by addressing their underlying emotional causes (like fear or anxiety) and reinforcing positive alternatives. Read more about <a href='/dog-behavior-modification/'>behavior modification</a>.",
   },
   {
     term: "Crate Training",
@@ -30,7 +30,7 @@ const terms = [
   {
     term: "Boarding",
     definition:
-      "Overnight care service providing a safe, clean, and engaging environment for your dog while you are away.",
+      "Overnight care service providing a safe, clean, and engaging environment for your dog while you are away. See our <a href='/dog-sitting-rhode-island/'>overnight boarding in Rhode Island</a>.",
   },
   {
     term: "Daycare",
@@ -40,12 +40,12 @@ const terms = [
   {
     term: "Recall",
     definition:
-      "Teaching a reliable 'Come' command. This is one of the most critical safety behaviors a dog can learn, and a key component of our Bootcamp.",
+      "Teaching a reliable 'Come' command. This is one of the most critical safety behaviors a dog can learn, and a key component of our <a href='/dog-board-and-train-bootcamp/'>Board & Train Bootcamp</a>.",
   },
   {
     term: "E-Collar",
     definition:
-      "A tool that can deliver a neutral stimulant (like vibration or tone) to get a dog's attention at a distance. Used ethically by trained professionals.",
+      "A tool that can deliver a neutral stimulant (like vibration or tone) to get a dog's attention at a distance. Used ethically by trained professionals. Read our <a href='/e-collar-training-tips/'>e-collar training guide</a>.",
   },
   {
     term: "Leash Reactivity",
@@ -98,12 +98,30 @@ const terms = [
       "A list that forms when a service (like boarding or a popular training class) is fully booked. Joining the list ensures you are notified if a spot opens up.",
   },
 ];
+
+const siteUrl = "https://campbellk9s.com";
+const glossaryGraph = {
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "@id": `${siteUrl}/dog-training-glossary-definitions/#glossary`,
+  name: "Campbell K9s Dog Training Glossary",
+  url: `${siteUrl}/dog-training-glossary-definitions/`,
+  hasDefinedTerm: terms.map((item) => ({
+    "@type": "DefinedTerm",
+    name: item.term,
+    description: item.definition.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+    inDefinedTermSet: `${siteUrl}/dog-training-glossary-definitions/#glossary`,
+  })),
+};
+const serializedGlossary = JSON.stringify(glossaryGraph).replace(/</g, "\\u003c");
 ---
 
 <Layout
-  title="Dog Training Glossary — Campbell K9s"
-  description="A glossary of key dog training terms and definitions from Campbell K9s, covering behavior, tools, training methods, and program vocabulary."
+  title="Dog Training Glossary: Key Terms Defined | Campbell K9s"
+  description="A plain-English glossary of dog training terms from Campbell K9s, covering behavior, tools, training methods, and program vocabulary."
 >
+  <script type="application/ld+json" set:html={serializedGlossary}></script>
+
   <!-- Page header -->
   <section class="relative bg-brand-primary text-brand-bg">
     <span
@@ -118,12 +136,12 @@ const terms = [
     <div
       class="mx-auto max-w-7xl px-6 pb-24 pt-20 sm:px-10 sm:pb-28 sm:pt-24 lg:px-16 lg:pb-32 lg:pt-28"
     >
-      <p class="caption text-brand-accent">Glossary</p>
+      <p class="caption text-brand-accent-light">Glossary</p>
       <h1
         class="mt-7 max-w-3xl text-balance font-serif text-[clamp(2.5rem,6vw,6rem)] font-bold leading-[0.96] text-brand-bg"
       >
         The language of
-        <span class="italic text-brand-accent">good training.</span>
+        <span class="italic text-brand-accent-light">good training.</span>
       </h1>
       <p class="mt-7 max-w-xl text-base leading-relaxed text-brand-bg/70 sm:text-lg">
         Key terms and phrases to help you understand your dog's behavior, our
@@ -156,12 +174,12 @@ const terms = [
 
       <div class="mt-24 hairline"></div>
       <div class="mt-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-        <p class="caption text-brand-primary/55">
+        <p class="caption text-brand-primary/65">
           Have a question that isn't answered here?
         </p>
         <a
           href="/faqs/"
-          class="group inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.18em] text-brand-primary/70 transition-colors hover:text-brand-accent"
+          class="group inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.18em] text-brand-primary/70 transition-colors hover:text-brand-accent-ink"
         >
           <span class="h-px w-8 bg-current transition-all group-hover:w-12"></span>
           Read the FAQs

@@ -112,6 +112,70 @@ export function plainText(html: string): string {
     .replace(/&#0?39;|&apos;/g, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
+    .replace(/&hellip;/g, "…")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&mdash;/g, "—")
+    .replace(/&ndash;/g, "–")
+    .replace(/&rsquo;/g, "’")
+    .replace(/&lsquo;/g, "‘")
+    .replace(/&ldquo;/g, "“")
+    .replace(/&rdquo;/g, "”")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+const SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
+  "campbell-k9s-pro-tip-stop-teaching-your-dog-to-anticipate": {
+    title: "Stop Teaching Your Dog to Anticipate | Campbell K9s",
+    description:
+      "Duration means a dog stays in place until released. Learn why anticipating the next command creates a dog who waits for cues instead of relaxing in place.",
+  },
+  "participation-trophy-dog-training-earned-affection": {
+    title: "Don’t Be a Participation Trophy | Campbell K9s",
+    description:
+      "Are you a “participation trophy” to your dog? See how earned affection builds leadership, respect, and a reliable off-leash bond with your dog.",
+  },
+  "the-best-dog-training-eventually-becomes-invisible": {
+    title: "The Best Dog Training Becomes Invisible | Campbell K9s",
+    description:
+      "The best dog training is the training nobody notices. See why clear communication and quiet structure beat constant commands and management.",
+  },
+  "your-dog-probably-doesnt-need-more-training-they-need-less": {
+    title: "Your Dog Probably Needs Less Training | Campbell K9s",
+    description:
+      "Dog training gets complicated. See why talking less, meaning more, and keeping clear expectations can help your dog actually listen.",
+  },
+  "your-small-dog-is-still-a-dog": {
+    title: "Your Small Dog Is Still a Dog | Campbell K9s",
+    description:
+      "Small dogs get away with behavior we would never accept from a big dog. See why treating your small dog like a dog matters for safety and calm.",
+  },
+};
+
+function truncateAtWord(text: string, maxLength: number): string {
+  if (text.length <= maxLength) return text;
+  const cut = text.slice(0, maxLength - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 60 ? lastSpace : maxLength - 1).trimEnd()}…`;
+}
+
+export function seoTitle(post: WPPost): string {
+  const override = SEO_OVERRIDES[post.slug]?.title;
+  if (override) return override;
+
+  const title = plainText(post.title.rendered);
+  const branded = `${title} | Campbell K9s`;
+  return branded.length <= 60 ? branded : truncateAtWord(title, 60);
+}
+
+export function seoDescription(post: WPPost): string {
+  const override = SEO_OVERRIDES[post.slug]?.description;
+  if (override) return override;
+
+  const excerpt = plainText(post.excerpt.rendered)
+    .replace(/\s*\[(?:…|\.\.\.)\]\s*$/, "")
+    .trim();
+  return excerpt
+    ? truncateAtWord(excerpt, 158)
+    : "A training field note from Campbell K9's Journal.";
 }

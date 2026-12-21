@@ -70,6 +70,7 @@ export default defineConfig({
         !page.includes("/blog-reader/") &&
         !page.endsWith("/404/") &&
         !page.includes("/clearer-dogs-club/login/") &&
+        !page.includes("/clearer-dogs-club/home/") &&
         !page.includes("/clearer-dogs-club/cancel/"),
       serialize: (item) => {
         const source = sourceForUrl(item.url);

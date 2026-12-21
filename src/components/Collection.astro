@@ -12,6 +12,7 @@ const places = [
       "Shallow depth of field, warm tones. A composed dog mid-stride on a woodland trail at golden hour, trees blurred behind. Soft natural light.",
     aspect: "4 / 5",
     image: "/collection-forest-trail.webp",
+    alt: "A dog walking off-leash through a sunlit New England forest trail",
   },
   {
     location: "Rural New England",
@@ -20,8 +21,10 @@ const places = [
       "Wide open spaces where recall is proven. A dog who returns because the relationship is established, not because the leash demands it.",
     shot:
       "Warm sunset light on tall grass. A dog heeling beside an owner on a rural New England dirt path. Restrained, cinematic.",
+    alt: "A dog walking beside its owner on a grassy path at sunset",
     aspect: "4 / 5",
-    video: "/woody-path.mp4",
+    video: "/video/woody-path-720.mp4",
+    poster: "/video/woody-path-poster.webp",
   },
   {
     location: "The Country Stream",
@@ -30,8 +33,10 @@ const places = [
       "A cool break on a warm day. A dog who plays with purpose, then settles at the bank. The mark of a finished animal — visible only when nothing happens.",
     shot:
       "Shallow depth of field, warm tones. Dog behaving beautifully by a quiet New England stream. Cool water, warm tones, owner nearby.",
+    alt: "Dogs exploring and resting by a quiet New England stream",
     aspect: "16 / 9",
-    video: "/river-dogs.mp4",
+    video: "/video/river-dogs-720.mp4",
+    poster: "/video/river-dogs-poster.webp",
   },
   {
     title: "Home, The Final Return",
@@ -39,8 +44,10 @@ const places = [
       "The ultimate test of training is life at home. A dog at rest in a space they respect, part of the family without demanding the center of it.",
     shot:
       "Wide aspect, warm diffuse light. A cozy living room in soft focus behind. A dog resting calmly on a wool blanket, drawn back toward an owner just out of frame.",
+    alt: "A dog resting calmly at home after a day with the pack",
     aspect: "16 / 9",
-    video: "/boot-camp-pack.mp4",
+    video: "/video/boot-camp-pack-720.mp4",
+    poster: "/video/boot-camp-pack-poster.webp",
   },
 ];
 ---
@@ -61,7 +68,7 @@ const places = [
           class="text-balance font-serif text-4xl leading-[1.05] sm:text-5xl lg:text-6xl"
         >
           A finer life,<br />
-          <span class="italic text-brand-accent">already nearby.</span>
+          <span class="italic text-brand-accent-ink">already nearby.</span>
         </h2>
       </div>
       <div class="lg:col-span-7 lg:col-start-6">
@@ -80,17 +87,20 @@ const places = [
         {places[0].image ? (
           <img
             src={places[0].image}
-            alt={places[0].shot}
+            alt={places[0].alt}
             class="w-full border border-brand-primary/15 object-cover"
             style={`aspect-ratio: ${places[0].aspect};`}
+            width={1152}
+            height={1440}
             loading="lazy"
             decoding="async"
           />
         ) : places[0].video ? (
           <InlineVideo
             src={places[0].video}
+            poster={places[0].poster}
             aspect={places[0].aspect}
-            ariaLabel={places[0].shot}
+            ariaLabel={places[0].alt}
             class="border-brand-primary/15"
           />
         ) : (
@@ -98,14 +108,14 @@ const places = [
         )}
         <div class="mt-6 flex items-baseline justify-between gap-6">
           <div>
-            <p class="caption text-brand-accent">{places[0].location}</p>
+            <p class="caption text-brand-accent-ink">{places[0].location}</p>
             <h3
               class="mt-3 font-serif text-3xl leading-tight sm:text-4xl"
             >
               {places[0].title}
             </h3>
           </div>
-          <p class="caption shrink-0 text-brand-primary/45">No. 01</p>
+          <p class="caption shrink-0 text-brand-primary/65">No. 01</p>
         </div>
         <p class="mt-4 max-w-md text-base leading-relaxed text-brand-primary/75">
           {places[0].body}
@@ -116,8 +126,9 @@ const places = [
         {places[1].video ? (
           <InlineVideo
             src={places[1].video}
+            poster={places[1].poster}
             aspect={places[1].aspect}
-            ariaLabel={places[1].shot}
+            ariaLabel={places[1].alt}
             class="border-brand-primary/15"
           />
         ) : (
@@ -125,12 +136,12 @@ const places = [
         )}
         <div class="mt-6 flex items-baseline justify-between gap-6">
           <div>
-            <p class="caption text-brand-accent">{places[1].location}</p>
+            <p class="caption text-brand-accent-ink">{places[1].location}</p>
             <h3 class="mt-3 font-serif text-2xl leading-tight sm:text-3xl">
               {places[1].title}
             </h3>
           </div>
-          <p class="caption shrink-0 text-brand-primary/45">No. 02</p>
+          <p class="caption shrink-0 text-brand-primary/65">No. 02</p>
         </div>
         <p class="mt-4 text-sm leading-relaxed text-brand-primary/75 sm:text-base">
           {places[1].body}
@@ -142,8 +153,9 @@ const places = [
           {places[2].video ? (
             <InlineVideo
               src={places[2].video}
+              poster={places[2].poster}
               aspect={places[2].aspect}
-              ariaLabel={places[2].shot}
+              ariaLabel={places[2].alt}
               class="border-brand-primary/15"
             />
           ) : (
@@ -152,12 +164,12 @@ const places = [
         </div>
         <div class="mt-6 flex items-baseline justify-between gap-6 lg:w-[65%] lg:mx-auto">
           <div>
-            <p class="caption text-brand-accent">{places[2].location}</p>
+            <p class="caption text-brand-accent-ink">{places[2].location}</p>
             <h3 class="mt-3 font-serif text-2xl leading-tight sm:text-3xl">
               {places[2].title}
             </h3>
           </div>
-          <p class="caption shrink-0 text-brand-primary/45">No. 03</p>
+          <p class="caption shrink-0 text-brand-primary/65">No. 03</p>
         </div>
         <p class="mt-4 text-sm leading-relaxed text-brand-primary/75 sm:text-base lg:w-[65%] lg:mx-auto">
           {places[2].body}
@@ -169,8 +181,9 @@ const places = [
           {places[3].video ? (
             <InlineVideo
               src={places[3].video}
+              poster={places[3].poster}
               aspect={places[3].aspect}
-              ariaLabel={places[3].shot}
+              ariaLabel={places[3].alt}
               class="border-brand-primary/15"
             />
           ) : (

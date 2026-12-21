@@ -125,7 +125,7 @@ const serializedServicesGraph = JSON.stringify(servicesGraph).replace(
 ---
 
 <Layout
-  title="Campbell K9s Dog Training Services — Boston & Providence"
+  title="Dog Training Services in Boston & Providence | Campbell K9s"
   description="Board and train bootcamp, adventure hikes, behavior modification, overnight boarding, and hourly training across Greater Boston and Providence."
 >
   <script type="application/ld+json" set:html={serializedServicesGraph}></script>
@@ -144,12 +144,12 @@ const serializedServicesGraph = JSON.stringify(servicesGraph).replace(
     <div
       class="mx-auto max-w-7xl px-6 pb-24 pt-20 sm:px-10 sm:pb-28 sm:pt-24 lg:px-16 lg:pb-32 lg:pt-28"
     >
-      <p class="caption text-brand-accent">Services</p>
+      <p class="caption text-brand-accent-light">Services</p>
       <h1
         class="mt-7 max-w-4xl text-balance font-serif text-[clamp(2.5rem,6vw,6rem)] font-bold leading-[0.96] text-brand-bg"
       >
         A continuum of
-        <span class="italic text-brand-accent">serious training.</span>
+        <span class="italic text-brand-accent-light">serious training.</span>
       </h1>
       <p class="mt-7 max-w-xl text-base leading-relaxed text-brand-bg/70 sm:text-lg">
         Every service opens the next. Foundation first, then the field, then a
@@ -170,15 +170,15 @@ const serializedServicesGraph = JSON.stringify(servicesGraph).replace(
               href={service.path}
               class="group flex flex-col border-b border-brand-line pb-10 transition-colors hover:border-brand-accent"
             >
-              <h3 class="font-serif text-2xl leading-tight text-brand-primary transition-colors group-hover:text-brand-accent sm:text-3xl">
+              <h3 class="font-serif text-2xl leading-tight text-brand-primary transition-colors group-hover:text-brand-accent-ink sm:text-3xl">
                 {service.title}
               </h3>
-              <p class="caption mt-3 text-brand-accent">{service.price}</p>
+              <p class="caption mt-3 text-brand-accent-ink">{service.price}</p>
               <div class="mt-4 hairline max-w-[2rem] transition-colors group-hover:bg-brand-accent"></div>
               <p class="mt-4 flex-1 text-base leading-relaxed text-brand-primary/75">
                 {service.description}
               </p>
-              <span class="caption mt-6 inline-flex items-center gap-2 text-brand-primary/55 transition-colors group-hover:text-brand-accent">
+              <span class="caption mt-6 inline-flex items-center gap-2 text-brand-primary/65 transition-colors group-hover:text-brand-accent-ink">
                 Learn more
                 <span aria-hidden="true">&rarr;</span>
               </span>
@@ -195,10 +195,10 @@ const serializedServicesGraph = JSON.stringify(servicesGraph).replace(
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-7">
-          <p class="caption text-brand-accent">Not sure where to start?</p>
+          <p class="caption text-brand-accent-ink">Not sure where to start?</p>
           <h2 class="mt-6 max-w-xl text-balance font-serif text-4xl leading-[1.05] sm:text-5xl">
             We accept a small number of dogs
-            <span class="italic text-brand-accent">by appointment.</span>
+            <span class="italic text-brand-accent-ink">by appointment.</span>
           </h2>
         </div>
         <div class="flex flex-col justify-center lg:col-span-5">

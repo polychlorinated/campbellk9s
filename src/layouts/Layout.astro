@@ -17,17 +17,29 @@ interface Props {
   description?: string;
   ogImage?: string;
   robots?: string;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  preloadImage?: string;
 }
 
 const {
-  title = "Campbell K9's — Quietly Serious Dog Training | Boston & Providence",
-  description = "Coastal New England dog training, off-leash adventure hikes, and luxury boarding. By appointment, for a small number of dogs year-round.",
+  title = "Dog Training in Boston & Providence | Campbell K9s",
+  description = "Board & train bootcamp, adventure hikes, behavior modification, and overnight boarding across Greater Boston and Providence, RI. By appointment.",
   ogImage = "/ck9-blue-logo@2x.webp",
   robots = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
+  author = "Matt Campbell",
+  preloadImage,
 } = Astro.props;
 
 const gtmContainerId = "GTM-PHL4WNF6";
 const siteUrl = "https://campbellk9s.com";
+const businessDescription =
+  "Campbell K9s provides board-and-train bootcamp, adventure hikes, behavior modification, puppy and obedience training, leash walks, and overnight boarding across Greater Boston and Providence, RI. By appointment.";
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const absoluteOgImage = new URL(ogImage, Astro.site).toString();
 const cleanTitle = title
@@ -66,35 +78,87 @@ const graph = {
       "@type": "LocalBusiness",
       "@id": `${siteUrl}/#business`,
       name: "Campbell K9's",
-      description,
+      description: businessDescription,
       url: `${siteUrl}/`,
       email: "k9campbellmatt@gmail.com",
+      telephone: "+1-401-480-9471",
+      logo: {
+        "@type": "ImageObject",
+        "@id": `${siteUrl}/#logo`,
+        url: `${siteUrl}/ck9-blue-logo@2x.webp`,
+        width: 400,
+        height: 206,
+      },
       image: absoluteOgImage,
       priceRange: "$$$$",
       sameAs: [
         "https://www.instagram.com/campbell_k9s",
         "https://www.tiktok.com/@campbell_k9s",
+        "https://www.facebook.com/campbellk9s",
       ],
+      founder: {
+        "@type": "Person",
+        name: "Matt Campbell",
+        jobTitle: "Lead Trainer & Founder",
+        url: `${siteUrl}/our-team/#matt-campbell`,
+      },
+      employee: [
+        {
+          "@type": "Person",
+          name: "Matt Campbell",
+          jobTitle: "Lead Trainer & Founder",
+          url: `${siteUrl}/our-team/#matt-campbell`,
+        },
+        {
+          "@type": "Person",
+          name: "Mary Campbell",
+          jobTitle: "Co-Founder & Pack Coordinator",
+          url: `${siteUrl}/our-team/#mary-campbell`,
+        },
+        {
+          "@type": "Person",
+          name: "Joe Bergeron",
+          jobTitle: "Adventure Hikes Lead",
+          url: `${siteUrl}/our-team/#joe-bergeron`,
+        },
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: "+1-401-480-9471",
+        email: "k9campbellmatt@gmail.com",
+        areaServed: "US",
+        availableLanguage: "English",
+      },
       areaServed: [
         { "@type": "City", name: "Boston", containedInPlace: "Massachusetts" },
+        { "@type": "City", name: "Waltham", containedInPlace: "Massachusetts" },
+        { "@type": "City", name: "Foxborough", containedInPlace: "Massachusetts" },
         {
           "@type": "City",
           name: "Providence",
           containedInPlace: "Rhode Island",
         },
         { "@type": "City", name: "Newport", containedInPlace: "Rhode Island" },
+        { "@type": "City", name: "Block Island", containedInPlace: "Rhode Island" },
+        { "@type": "City", name: "Westerly", containedInPlace: "Rhode Island" },
+        { "@type": "City", name: "Mystic", containedInPlace: "Connecticut" },
       ],
       serviceType: [
         "Dog Training",
         "Board and Train",
         "Off-Leash Adventure Hikes",
-        "Premium Overnight Boarding",
+        "Overnight Boarding and Pet Sitting",
+        "Behavior Modification",
       ],
       knowsAbout: [
         "Behavioral Training",
         "Off-Leash Reliability",
         "Reactivity Rehabilitation",
         "Pack Walks",
+        "E-Collar Training",
+        "Puppy Training",
+        "Dog Boarding",
       ],
     },
     {
@@ -126,22 +190,34 @@ const serializedGraph = JSON.stringify(graph).replace(/</g, "\\u003c");
 
     <link rel="preconnect" href="https://cdn.curator.io" crossorigin />
     <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
-    <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
-    <link rel="preconnect" href="https://yt3.ggpht.com" crossorigin />
+    <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin />
+    {preloadImage && (
+      <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+    )}
 
     <title>{cleanTitle}</title>
     <link rel="canonical" href={canonical} />
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <meta property="og:title" content={cleanTitle} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:image" content={absoluteOgImage} />
     <meta property="og:image:alt" content={`Campbell K9's — ${cleanTitle}`} />
     <meta property="og:url" content={canonical} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="Campbell K9's" />
     <meta property="og:locale" content="en_US" />
+    {ogType === "article" && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    {ogType === "article" && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime} />
+    )}
+    {ogType === "article" && <meta property="article:author" content={author} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={cleanTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
     <link rel="icon" type="image/png" href="/ck9-icon-red-blue.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" set:html={serializedGraph}></script>

@@ -4,12 +4,14 @@ import SocialIcon from "./SocialIcon.astro";
 
 interface Props {
   videoSrc?: string;
+  poster?: string;
   headingId?: string;
   videoLabel?: string;
 }
 
 const {
-  videoSrc = "/ck9-hero-video.mp4",
+  videoSrc = "/video/ck9-header-5-720.mp4",
+  poster = "/video/ck9-header-poster.webp",
   headingId = "hero-heading",
   videoLabel,
 } = Astro.props;
@@ -23,14 +25,14 @@ const {
   <div class="absolute inset-0 z-0">
     <video
       class="h-full w-full object-cover"
-      autoplay
       muted
       loop
       playsinline
-      preload="metadata"
-      poster="/ck9-icon-red-blue.png"
+      preload="none"
+      poster={poster}
+      data-hero-video
     >
-      <source src={videoSrc} type="video/mp4" />
+      <source data-src={videoSrc} type="video/mp4" />
     </video>
     <!-- Overlay to ensure text remains readable against the video -->
     <div
@@ -53,7 +55,7 @@ const {
 
   {
     videoLabel && (
-      <p class="caption absolute left-1/2 top-6 z-30 -translate-x-1/2 rounded-full border border-brand-bg/20 bg-brand-primary/80 px-4 py-2 text-brand-accent backdrop-blur-sm sm:top-10">
+      <p class="caption absolute left-1/2 top-6 z-30 -translate-x-1/2 rounded-full border border-brand-bg/20 bg-brand-primary/80 px-4 py-2 text-brand-accent-light backdrop-blur-sm sm:top-10">
         {videoLabel}
       </p>
     )
@@ -67,7 +69,7 @@ const {
       class="mt-7 max-w-5xl text-balance font-serif text-[clamp(2.75rem,7vw,7.5rem)] font-bold leading-[0.96] text-brand-bg"
     >
       Where dogs become
-      <span class="italic text-brand-accent">themselves.</span>
+      <span class="italic text-brand-accent-light">themselves.</span>
     </h1>
 
     <p
@@ -125,7 +127,7 @@ const {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Campbell K9s on Instagram"
-          class="text-brand-bg/70 transition-colors hover:text-brand-accent"
+          class="text-brand-bg/70 transition-colors hover:text-brand-accent-light"
         >
           <SocialIcon channel="instagram" class="h-5 w-5" />
         </a>
@@ -134,7 +136,7 @@ const {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Campbell K9s on TikTok"
-          class="text-brand-bg/70 transition-colors hover:text-brand-accent"
+          class="text-brand-bg/70 transition-colors hover:text-brand-accent-light"
         >
           <SocialIcon channel="tiktok" class="h-5 w-5" />
         </a>
@@ -143,7 +145,7 @@ const {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Campbell K9s on Facebook"
-          class="text-brand-bg/70 transition-colors hover:text-brand-accent"
+          class="text-brand-bg/70 transition-colors hover:text-brand-accent-light"
         >
           <SocialIcon channel="facebook" class="h-5 w-5" />
         </a>
@@ -153,33 +155,77 @@ const {
 </section>
 
 <script>
+  const heroVideo = document.querySelector<HTMLVideoElement>("[data-hero-video]");
+  if (heroVideo) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const connection = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+    const smallViewport = window.matchMedia("(max-width: 767px)").matches;
+    const slowConnection =
+      Boolean(connection?.saveData) || /(^|-)2g$/.test(connection?.effectiveType ?? "");
+
+    // Paint the lightweight poster first; load the hero video only when it helps.
+    if (!reduceMotion && !smallViewport && !slowConnection) {
+      const loadHeroVideo = () => {
+        const source = heroVideo.querySelector<HTMLSourceElement>("source[data-src]");
+        if (!source?.dataset.src) return;
+        source.src = source.dataset.src;
+        heroVideo.load();
+        heroVideo.play().catch(() => {
+          // Autoplay blocked — the poster remains in place.
+        });
+      };
+
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(loadHeroVideo, { timeout: 1800 });
+      } else {
+        window.setTimeout(loadHeroVideo, 1200);
+      }
+    }
+  }
+
   const banner = document.querySelector<HTMLElement>("[data-live-banner]");
   if (banner) {
-    const esc = (s: unknown) =>
-      String(s ?? "").replace(
-        /[&<>"']/g,
-        (c) =>
-          ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;",
-          })[c]!
-      );
-
     const checkLive = async () => {
       try {
         const res = await fetch("/api/live");
         if (!res.ok) return;
         const data = await res.json();
         if (!data || !data.live || !data.channel || !data.url) return;
-        banner.innerHTML = `
-          <a href="${esc(data.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-brand-accent transition-colors hover:text-brand-bg">
-            <span class="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-red-500" aria-hidden="true"></span>
-            Join us Live on ${esc(data.channel)} now
-            <span aria-hidden="true">&rarr;</span>
-          </a>`;
+
+        let liveUrl: URL;
+        try {
+          liveUrl = new URL(String(data.url), window.location.origin);
+          if (!["http:", "https:"].includes(liveUrl.protocol)) return;
+        } catch {
+          return;
+        }
+
+        const link = document.createElement("a");
+        link.href = liveUrl.toString();
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className =
+          "inline-flex items-center gap-2.5 text-brand-accent-light transition-colors hover:text-brand-bg";
+
+        const dot = document.createElement("span");
+        dot.className =
+          "inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-red-500";
+        dot.setAttribute("aria-hidden", "true");
+
+        const arrow = document.createElement("span");
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.innerHTML = "&rarr;";
+
+        link.append(
+          dot,
+          document.createTextNode(`Join us Live on ${String(data.channel)} now `),
+          arrow
+        );
+        banner.replaceChildren(link);
       } catch {
         // Live status unavailable — leave the default banner text.
       }

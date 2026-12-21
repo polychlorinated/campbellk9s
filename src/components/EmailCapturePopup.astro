@@ -19,8 +19,8 @@
 
     <button
       type="button"
-      class="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full text-brand-primary/60 transition-colors hover:bg-brand-primary/5 hover:text-brand-primary"
-      aria-label="Close"
+      class="absolute top-2 right-2 flex h-11 w-11 items-center justify-center rounded-full text-brand-primary/65 transition-colors hover:bg-brand-primary/5 hover:text-brand-primary"
+      aria-label="Close club announcement"
       data-email-capture-close
     >
       <svg
@@ -39,7 +39,7 @@
     </button>
 
     <div class="px-7 pt-8 pb-7 sm:px-8">
-      <p class="caption text-brand-accent">Clearer Dogs Club</p>
+      <p class="caption text-brand-accent-ink">Clearer Dogs Club</p>
       <h2
         id="email-capture-title"
         class="mt-2 font-serif text-xl leading-snug text-brand-primary sm:text-2xl"
@@ -63,56 +63,76 @@
 </aside>
 
 <script>
-  const POPUP_KEY = "ck9-club-popup";
+  const POPUP_KEY = "ck9-club-popup-v2";
+  const DISMISS_MS = 14 * 24 * 60 * 60 * 1000;
+  const EXCLUDED_PREFIXES = [
+    "/clearer-dogs-club",
+    "/contact",
+    "/services",
+    "/dog-board-and-train-bootcamp",
+    "/dog-behavior-modification",
+    "/dog-sitting-rhode-island",
+    "/shop",
+  ];
+
   const popup = document.querySelector<HTMLElement>("[data-email-capture-popup]");
   const closeBtn = popup?.querySelector<HTMLButtonElement>(
     "[data-email-capture-close]"
   );
   const cta = popup?.querySelector<HTMLAnchorElement>("[data-club-popup-cta]");
+  const path = window.location.pathname;
 
-  const markSeen = () => {
-    try {
-      sessionStorage.setItem(POPUP_KEY, "1");
-    } catch {
-      // Private mode / storage blocked — nothing to persist.
-    }
-  };
+  if (popup && !EXCLUDED_PREFIXES.some((prefix) => path.startsWith(prefix))) {
+    const isDismissed = () => {
+      try {
+        const seenAt = Number(localStorage.getItem(POPUP_KEY));
+        return Boolean(seenAt && Date.now() - seenAt < DISMISS_MS);
+      } catch {
+        return false;
+      }
+    };
 
-  const dismiss = () => {
-    markSeen();
-    popup?.remove();
-  };
+    const markSeen = () => {
+      try {
+        localStorage.setItem(POPUP_KEY, String(Date.now()));
+      } catch {
+        // Private mode / storage blocked — nothing to persist.
+      }
+    };
 
-  try {
-    sessionStorage.removeItem("ck9-email-popup");
-  } catch {
-    // Storage blocked — nothing to clear.
-  }
+    let shown = false;
+    let timer = 0;
 
-  closeBtn?.addEventListener("click", dismiss);
-  cta?.addEventListener("click", dismiss);
-
-  if (window.location.pathname.startsWith("/clearer-dogs-club")) {
-    markSeen();
-  } else {
-    let seen = false;
-    try {
-      seen = !!sessionStorage.getItem(POPUP_KEY);
-    } catch {
-      // Storage blocked — still show the popup.
-    }
-
-    if (popup && !seen) {
+    const show = () => {
+      if (shown || isDismissed()) return;
+      shown = true;
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
       popup.classList.remove("hidden");
-      requestAnimationFrame(() => {
-        popup.classList.add("is-visible");
-      });
-      window.setTimeout(() => {
-        if (!popup.isConnected) return;
-        markSeen();
-        popup.classList.remove("is-visible");
-        window.setTimeout(() => popup.remove(), 500);
-      }, 5000);
+      requestAnimationFrame(() => popup.classList.add("is-visible"));
+    };
+
+    const onScroll = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable > 0 && window.scrollY / scrollable >= 0.55) show();
+    };
+
+    const dismiss = () => {
+      markSeen();
+      popup.remove();
+    };
+
+    closeBtn?.addEventListener("click", dismiss);
+    cta?.addEventListener("click", markSeen);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && popup.isConnected && !popup.classList.contains("hidden")) {
+        dismiss();
+      }
+    });
+
+    if (!isDismissed()) {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      timer = window.setTimeout(show, 30_000);
     }
   }
 </script>
@@ -129,5 +149,12 @@
   [data-email-capture-popup].is-visible {
     transform: translateY(0);
     opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-email-capture-popup] {
+      transform: none;
+      transition: none;
+    }
   }
 </style>

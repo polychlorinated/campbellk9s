@@ -56,8 +56,8 @@ const contributorTiers = [
 ---
 
 <Layout
-  title="Dog Training Scholarship for New England — Campbell K9s"
-  description="Apply for a dog training scholarship or contribute to fund professional training that keeps dogs out of shelters and makes them more adoptable."
+  title="Dog Training Scholarship for New England | Campbell K9s"
+  description="Apply for a dog training scholarship or contribute to fund professional training that keeps New England dogs out of shelters and more adoptable."
 >
   <!-- Page header -->
   <section class="relative bg-brand-primary text-brand-bg">
@@ -73,12 +73,12 @@ const contributorTiers = [
     <div
       class="mx-auto max-w-7xl px-6 pb-24 pt-20 sm:px-10 sm:pb-28 sm:pt-24 lg:px-16 lg:pb-32 lg:pt-28"
     >
-      <p class="caption text-brand-accent">Scholarship</p>
+      <p class="caption text-brand-accent-light">Scholarship</p>
       <h1
         class="mt-7 max-w-4xl text-balance font-serif text-[clamp(2.5rem,6vw,6rem)] font-bold leading-[0.96] text-brand-bg"
       >
         Help for dogs
-        <span class="italic text-brand-accent">who need a way in.</span>
+        <span class="italic text-brand-accent-light">who need a way in.</span>
       </h1>
       <p class="mt-7 max-w-xl text-base leading-relaxed text-brand-bg/70 sm:text-lg">
         A limited number of scholarship spots each year for New England families
@@ -100,7 +100,7 @@ const contributorTiers = [
         </a>
         <a
           href="#contribute"
-          class="inline-flex items-center gap-3 border border-brand-bg/30 px-8 py-4 text-sm font-medium uppercase tracking-[0.18em] text-brand-bg transition-all duration-300 hover:border-brand-accent hover:text-brand-accent"
+          class="inline-flex items-center gap-3 border border-brand-bg/30 px-8 py-4 text-sm font-medium uppercase tracking-[0.18em] text-brand-bg transition-all duration-300 hover:border-brand-accent hover:text-brand-accent-light"
         >
           Contribute
         </a>
@@ -113,13 +113,13 @@ const contributorTiers = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-4">
-          <p class="caption text-brand-accent">The Program</p>
+          <p class="caption text-brand-accent-ink">The Program</p>
           <h2
             id="scholarship-heading"
             class="mt-6 text-balance font-serif text-4xl leading-[1.05] sm:text-5xl"
           >
             What the scholarship
-            <span class="italic text-brand-accent">covers.</span>
+            <span class="italic text-brand-accent-ink">covers.</span>
           </h2>
         </div>
         <div class="lg:col-span-8">
@@ -150,7 +150,7 @@ const contributorTiers = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-4">
-          <p class="caption text-brand-accent">Who Qualifies</p>
+          <p class="caption text-brand-accent-light">Who Qualifies</p>
           <div class="mt-6 hairline max-w-[3rem] bg-brand-bg/20"></div>
         </div>
         <div class="lg:col-span-8">
@@ -180,13 +180,13 @@ const contributorTiers = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-5">
-          <p class="caption text-brand-accent">Apply</p>
+          <p class="caption text-brand-accent-ink">Apply</p>
           <h2
             id="apply-heading"
             class="mt-6 max-w-xl text-balance font-serif text-4xl leading-[1.05] sm:text-5xl"
           >
             Apply for yourself, or
-            <span class="italic text-brand-accent">nominate a dog.</span>
+            <span class="italic text-brand-accent-ink">nominate a dog.</span>
           </h2>
           <p class="mt-8 max-w-md text-base leading-relaxed text-brand-primary/70 sm:text-lg">
             You can apply directly for your own dog or nominate a dog and family
@@ -204,14 +204,14 @@ const contributorTiers = [
             aria-describedby="scholarship-form-status"
           >
             <fieldset>
-              <legend class="caption text-brand-primary/55">I am…</legend>
+              <legend class="caption text-brand-primary/65">I am…</legend>
               <div class="mt-4 flex flex-wrap gap-4">
                 <label class="flex cursor-pointer items-center gap-3 border border-brand-primary/20 px-5 py-3 text-sm text-brand-primary transition-colors hover:border-brand-accent has-[:checked]:border-brand-accent has-[:checked]:bg-brand-accent/5">
                   <input
                     type="radio"
                     name="applicationType"
                     value="self"
-                    class="h-4 w-4 border-brand-primary/25 text-brand-accent focus:ring-brand-accent"
+                    class="h-4 w-4 border-brand-primary/25 text-brand-accent-ink focus:ring-brand-accent"
                     checked
                   />
                   Applying for my own dog
@@ -221,7 +221,7 @@ const contributorTiers = [
                     type="radio"
                     name="applicationType"
                     value="nomination"
-                    class="h-4 w-4 border-brand-primary/25 text-brand-accent focus:ring-brand-accent"
+                    class="h-4 w-4 border-brand-primary/25 text-brand-accent-ink focus:ring-brand-accent"
                   />
                   Nominating a dog or family
                 </label>
@@ -230,7 +230,7 @@ const contributorTiers = [
 
             <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2">
               <div class="field">
-                <label for="scholarship-first-name" class="caption text-brand-primary/55">
+                <label for="scholarship-first-name" class="caption text-brand-primary/65">
                   First Name
                 </label>
                 <input
@@ -239,12 +239,12 @@ const contributorTiers = [
                   type="text"
                   autocomplete="given-name"
                   required
-                  class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/35 focus:border-brand-accent focus:outline-none focus:ring-0"
+                  class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/65 focus:border-brand-accent focus:outline-none focus:ring-0"
                   placeholder="First"
                 />
               </div>
               <div class="field">
-                <label for="scholarship-last-name" class="caption text-brand-primary/55">
+                <label for="scholarship-last-name" class="caption text-brand-primary/65">
                   Last Name
                 </label>
                 <input
@@ -253,7 +253,7 @@ const contributorTiers = [
                   type="text"
                   autocomplete="family-name"
                   required
-                  class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/35 focus:border-brand-accent focus:outline-none focus:ring-0"
+                  class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/65 focus:border-brand-accent focus:outline-none focus:ring-0"
                   placeholder="Last"
                 />
               </div>
@@ -261,7 +261,7 @@ const contributorTiers = [
 
             <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2">
               <div class="field">
-                <label for="scholarship-email" class="caption text-brand-primary/55">
+                <label for="scholarship-email" class="caption text-brand-primary/65">
                   Email
                 </label>
                 <input
@@ -270,20 +270,20 @@ const contributorTiers = [
                   type="email"
                   autocomplete="email"
                   required
-                  class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/35 focus:border-brand-accent focus:outline-none focus:ring-0"
+                  class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/65 focus:border-brand-accent focus:outline-none focus:ring-0"
                   placeholder="you@example.com"
                 />
               </div>
               <div class="field">
-                <label for="scholarship-phone" class="caption text-brand-primary/55">
-                  Phone <span class="text-brand-primary/40">(optional)</span>
+                <label for="scholarship-phone" class="caption text-brand-primary/65">
+                  Phone <span class="text-brand-primary/65">(optional)</span>
                 </label>
                 <input
                   id="scholarship-phone"
                   name="phone"
                   type="tel"
                   autocomplete="tel"
-                  class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/35 focus:border-brand-accent focus:outline-none focus:ring-0"
+                  class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/65 focus:border-brand-accent focus:outline-none focus:ring-0"
                   placeholder="(401) 555-0100"
                 />
               </div>
@@ -291,7 +291,7 @@ const contributorTiers = [
 
             <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2">
               <div class="field">
-                <label for="scholarship-dog-name" class="caption text-brand-primary/55">
+                <label for="scholarship-dog-name" class="caption text-brand-primary/65">
                   Dog&rsquo;s Name
                 </label>
                 <input
@@ -299,26 +299,26 @@ const contributorTiers = [
                   name="dogName"
                   type="text"
                   required
-                  class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/35 focus:border-brand-accent focus:outline-none focus:ring-0"
+                  class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/65 focus:border-brand-accent focus:outline-none focus:ring-0"
                   placeholder="Dog&rsquo;s name"
                 />
               </div>
               <div class="field">
-                <label for="scholarship-dog-details" class="caption text-brand-primary/55">
+                <label for="scholarship-dog-details" class="caption text-brand-primary/65">
                   Breed &amp; Age
                 </label>
                 <input
                   id="scholarship-dog-details"
                   name="dogDetails"
                   type="text"
-                  class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/35 focus:border-brand-accent focus:outline-none focus:ring-0"
+                  class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/65 focus:border-brand-accent focus:outline-none focus:ring-0"
                   placeholder="e.g. two-year-old Lab mix"
                 />
               </div>
             </div>
 
             <div class="field">
-              <label for="scholarship-location" class="caption text-brand-primary/55">
+              <label for="scholarship-location" class="caption text-brand-primary/65">
                 Town &amp; State
               </label>
               <input
@@ -326,44 +326,44 @@ const contributorTiers = [
                 name="location"
                 type="text"
                 required
-                class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/35 focus:border-brand-accent focus:outline-none focus:ring-0"
+                class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/65 focus:border-brand-accent focus:outline-none focus:ring-0"
                 placeholder="e.g. Cranston, RI"
               />
             </div>
 
             <div class="field hidden" data-nominee-fields>
-              <label for="scholarship-nominee" class="caption text-brand-primary/55">
+              <label for="scholarship-nominee" class="caption text-brand-primary/65">
                 Nominee&rsquo;s Name &amp; Contact
               </label>
               <input
                 id="scholarship-nominee"
                 name="nomineeContact"
                 type="text"
-                class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/35 focus:border-brand-accent focus:outline-none focus:ring-0"
+                class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/65 focus:border-brand-accent focus:outline-none focus:ring-0"
                 placeholder="Name, phone, or email of the family you&rsquo;re nominating"
               />
-              <p class="mt-3 text-sm leading-relaxed text-brand-primary/55">
+              <p class="mt-3 text-sm leading-relaxed text-brand-primary/65">
                 If you&rsquo;d rather not share their contact details yet, tell us
                 about them below and we&rsquo;ll take it from there.
               </p>
             </div>
 
             <div class="field">
-              <label for="scholarship-story" class="caption text-brand-primary/55">
-                Why this dog is being nominated <span class="text-brand-accent">*</span>
+              <label for="scholarship-story" class="caption text-brand-primary/65">
+                Why this dog is being nominated <span class="text-brand-accent-ink">*</span>
               </label>
               <textarea
                 id="scholarship-story"
                 name="story"
                 rows="6"
                 required
-                class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/35 focus:border-brand-accent focus:outline-none focus:ring-0"
+                class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/65 focus:border-brand-accent focus:outline-none focus:ring-0"
                 placeholder="Tell us about the dog, the family, and what training could change. What happens without it?"
               ></textarea>
             </div>
 
             <div class="field">
-              <label for="scholarship-need" class="caption text-brand-primary/55">
+              <label for="scholarship-need" class="caption text-brand-primary/65">
                 What kind of help does the dog need?
               </label>
               <select
@@ -381,15 +381,15 @@ const contributorTiers = [
             </div>
 
             <div class="field">
-              <label for="scholarship-situation" class="caption text-brand-primary/55">
+              <label for="scholarship-situation" class="caption text-brand-primary/65">
                 A little about the financial situation
-                <span class="text-brand-primary/40">(kept confidential)</span>
+                <span class="text-brand-primary/65">(kept confidential)</span>
               </label>
               <textarea
                 id="scholarship-situation"
                 name="situation"
                 rows="3"
-                class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/35 focus:border-brand-accent focus:outline-none focus:ring-0"
+                class="mt-3 block w-full border-0 border-b border-brand-primary/25 bg-transparent pb-3 font-serif text-lg text-brand-primary placeholder:font-serif placeholder:italic placeholder:text-brand-primary/65 focus:border-brand-accent focus:outline-none focus:ring-0"
                 placeholder="Share what you&rsquo;re comfortable with. It helps us match funding to need."
               ></textarea>
             </div>
@@ -399,7 +399,7 @@ const contributorTiers = [
                 <input
                   type="checkbox"
                   name="wantsToContribute"
-                  class="mt-1 h-4 w-4 shrink-0 border-brand-primary/25 text-brand-accent focus:ring-brand-accent"
+                  class="mt-1 h-4 w-4 shrink-0 border-brand-primary/25 text-brand-accent-ink focus:ring-brand-accent"
                 />
                 <span class="text-sm leading-relaxed text-brand-primary/75">
                   I&rsquo;d like to contribute to the scholarship fund, too.
@@ -429,7 +429,7 @@ const contributorTiers = [
               >
               </p>
               <div class="mt-6 hidden" data-post-submit-contribute>
-                <p class="caption text-brand-primary/55">
+                <p class="caption text-brand-primary/65">
                   Thank you for giving back. Every contribution funds the next
                   dog&rsquo;s training.
                 </p>
@@ -454,13 +454,13 @@ const contributorTiers = [
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
       <div class="grid gap-y-16 lg:grid-cols-12 lg:gap-x-16">
         <div class="lg:col-span-7">
-          <p class="caption text-brand-accent">Give</p>
+          <p class="caption text-brand-accent-light">Give</p>
           <h2
             id="contribute-heading"
             class="mt-6 max-w-2xl text-balance font-serif text-4xl leading-[1.05] sm:text-5xl"
           >
             Help Families Keep Their Dogs.
-            <span class="italic text-brand-accent"
+            <span class="italic text-brand-accent-light"
               >Help Shelter Dogs Find Homes.</span
             >
           </h2>
@@ -489,10 +489,10 @@ const contributorTiers = [
         </div>
 
         <div class="lg:col-span-5">
-          <p class="caption text-brand-accent">Contributor Roll</p>
+          <p class="caption text-brand-accent-light">Contributor Roll</p>
           <h3 class="mt-6 font-serif text-3xl leading-tight text-brand-bg">
             Every tier keeps a dog
-            <span class="italic text-brand-accent">with their family.</span>
+            <span class="italic text-brand-accent-light">with their family.</span>
           </h3>
           <ul class="mt-8 space-y-6">
             {
@@ -500,7 +500,7 @@ const contributorTiers = [
                 <li class="border-b border-brand-bg/15 pb-5">
                   <div class="flex items-baseline justify-between">
                     <span class="font-serif text-xl text-brand-bg">{tier.name}</span>
-                    <span class="caption text-brand-accent">{tier.amount}</span>
+                    <span class="caption text-brand-accent-light">{tier.amount}</span>
                   </div>
                   <p class="mt-2 text-sm leading-relaxed text-brand-bg/60">
                     {tier.note}
@@ -538,9 +538,9 @@ const contributorTiers = [
   function showMessage(text: string, tone: "success" | "error") {
     if (!message) return;
     message.textContent = text;
-    message.classList.remove("hidden", "text-brand-accent", "text-red-700");
+    message.classList.remove("hidden", "text-brand-accent-ink", "text-red-700");
     message.classList.add(
-      tone === "success" ? "text-brand-accent" : "text-red-700"
+      tone === "success" ? "text-brand-accent-ink" : "text-red-700"
     );
   }
 
