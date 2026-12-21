@@ -12,8 +12,8 @@ site_source: repo
 live_url: "https://campbellk9s.com"
 blog_path: /blog
 cms: wordpress
-facts_checked_commit: 13be96eb690898b15d639e211515a1c28689521c
-facts_checked_at: "2026-12-21T15:45:55.625Z"
+facts_checked_commit: 8b684e82f32280bbf22693f4b81cfa51a2e3e20c
+facts_checked_at: "2026-12-21T17:42:36.586Z"
 ---
 # SEOAgent Project — campbellk9s.com
 

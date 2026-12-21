@@ -1,20 +1,20 @@
 ---
 domain: campbellk9s.com
-audited_at: 2026-12-21T15:27:01.405Z
+audited_at: 2026-12-21T17:40:29.593Z
 evidence: .seoagent/audit/evidence.md
 findings_source: .seoagent/audit/findings.md
 pages_audited: 29
-pages_discovered: 30
-capture_complete: false
+pages_discovered: 29
+capture_complete: true
 critical: 0
-high: 9
-medium: 12
-low: 3
+high: 2
+medium: 7
+low: 2
 ---
 
 # Technical SEO & Design Audit — campbellk9s.com
 
-Crawled https://campbellk9s.com live on 2026-12-21. **29 of 30 discovered URLs were captured**; every finding below is **Confirmed** against `.seoagent/audit/evidence.md` unless labeled otherwise. The single uncaptured URL is a crawler false positive from an inline script, explained in High #1. Code fixes marked **fixed in repo (pending deploy)** are implemented in this working tree but are NOT live until committed and deployed.
+Crawled https://campbellk9s.com live on 2026-12-21 at 15:27 UTC (incomplete, 29/30), then **re-audited after deployment at 17:40 UTC: 29/29 pages captured, sitemap 25 URLs, 0 machine findings**. Deployment `ff1fc885` is live from commit `8b684e8`. Items marked `[x]` are fixed and deployed; open items remain below. Every finding is **Confirmed** against `.seoagent/audit/evidence.md`, `.seoagent/audit/analytics.md`, `.seoagent/audit/indexing.md`, or live fetches on 2026-12-21 unless labeled otherwise.
 
 ## 🚨 Biggest Issue
 
@@ -27,55 +27,55 @@ Crawled https://campbellk9s.com live on 2026-12-21. **29 of 30 discovered URLs w
 - URL: https://campbellk9s.com/$%7Ba(e.url)%7D
 - Linked from: https://campbellk9s.com/
 - Evidence: `evidence.md § https://campbellk9s.com/` (incomplete capture; script source in live HTML); browser DOM check on local production build — 0 broken links in DOM.
-- Fix in repo (pending deploy): `src/components/Hero.astro` now builds the live-banner anchor with DOM APIs and validates the URL protocol, removing the inline `href="${...}"` template string. Re-run `seoagent crawl` after deploy to replace the incomplete evidence with a complete crawl.
+- **Fixed and verified live 2026-12-21:** `src/components/Hero.astro` builds the live-banner anchor with DOM APIs and validates the URL protocol, removing the inline `href="${...}"` template string. Post-deploy crawl captured 29/29 pages with 0 findings; live HTML no longer contains `href="${`.
 
 ## High
 
-- [ ] **Crawl incomplete — one discovered URL returns 404 (Hero inline-script false positive; fixed in repo, pending deploy)** (Confirmed)
-- [ ] **Title tags exceed 60 characters on 9 pages (fixed in repo, pending deploy)** (Confirmed)
-- [ ] **Factual conflict: Board & Train duration stated as one week, two-to-four weeks, and three weeks (fixed in repo, pending deploy)** (Confirmed)
-- [ ] **Homepage plays five autoplay videos; mobile loads ~8.1 MB before scrolling (fixed in repo, pending deploy)** (Confirmed)
-- [ ] **Horizontal overflow at tablet and small desktop widths (fixed in repo, pending deploy)** (Confirmed)
-- [ ] **Low-contrast text across the design system (fixed in repo, pending deploy)** (Confirmed)
-- [ ] **Orphan page `/e-collar-training-tips/` has zero inbound internal links (fixed in repo, pending deploy)** (Confirmed)
+- [x] **Crawl incomplete — one discovered URL returns 404 (Hero inline-script false positive; fixed and re-crawl now 29/29 complete)** (Confirmed)
+- [x] **Title tags exceed 60 characters on 9 pages (fixed and deployed)** (Confirmed)
+- [x] **Factual conflict: Board & Train duration stated as one week, two-to-four weeks, and three weeks (fixed and deployed)** (Confirmed)
+- [x] **Homepage plays five autoplay videos; mobile loads ~8.1 MB before scrolling (fixed and deployed)** (Confirmed)
+- [x] **Horizontal overflow at tablet and small desktop widths (fixed and deployed)** (Confirmed)
+- [x] **Low-contrast text across the design system (fixed and deployed)** (Confirmed)
+- [x] **Orphan page `/e-collar-training-tips/` has zero inbound internal links (fixed and deployed)** (Confirmed)
 - [ ] **Legacy `blog.campbellk9s.com` 404 subdomain sends 142 sessions/28d (35% of GA4 sessions) and old URLs still fail** (Confirmed)
 - [ ] **Organic Search sessions fell 65% (138→48) and GSC clicks fell 42% (45→26), with `campbell k9` dropping from avg pos 4.4 to 12.5** (Confirmed)
 
-### 2. [High] Title tags exceed 60 characters on 8 pages (fixed in repo, pending deploy)
+### 2. [High] Title tags exceed 60 characters on 8 pages (fixed and deployed 2026-12-21)
 
 **Confirmed** · Evidence: `evidence.md § https://campbellk9s.com/` — title: "Campbell K9's — Quietly Serious Dog Training | Boston & Providence" (74 chars); § `/blog/campbell-k9s-pro-tip-stop-teaching-your-dog-to-anticipate` (87), § `/blog/participation-trophy-dog-training-earned-affection` (100), § `/blog/the-best-dog-training-eventually-becomes-invisible` (78), § `/blog/your-dog-probably-doesnt-need-more-training-they-need-less` (89), § `/clearer-dogs-club` (70), § `/dog-sitting-rhode-island` (67), § `/contact` (62), § `/reviews` (63).
 
 - URLs: https://campbellk9s.com/, https://campbellk9s.com/blog/campbell-k9s-pro-tip-stop-teaching-your-dog-to-anticipate/, https://campbellk9s.com/blog/participation-trophy-dog-training-earned-affection/, https://campbellk9s.com/blog/the-best-dog-training-eventually-becomes-invisible/, https://campbellk9s.com/blog/your-dog-probably-doesnt-need-more-training-they-need-less/, https://campbellk9s.com/clearer-dogs-club/, https://campbellk9s.com/dog-sitting-rhode-island/, https://campbellk9s.com/contact/, https://campbellk9s.com/reviews/
 - Recommendation: keep titles 50–60 characters with primary keyword + location where useful. All page titles and blog titles now fit 31–60 characters in the built output; blog titles use per-slug overrides with a clean fallback.
 
-### 3. [High] Factual conflict: Board & Train duration is stated as one week, two-to-four weeks, and three weeks (fixed in repo, pending deploy)
+### 3. [High] Factual conflict: Board & Train duration is stated as one week, two-to-four weeks, and three weeks (fixed and deployed 2026-12-21)
 
 **Confirmed** · Evidence: `evidence.md § /dog-board-and-train-bootcamp/` — meta description says "A two-to-four-week in-residence bootcamp"; live page body fetched 2026-12-21 says "One week in residence with our family and pack" and "$2,500 for the one-week program"; live `https://campbellk9s.com/llms.txt` says "3-week residential training program".
 
 - URL: https://campbellk9s.com/dog-board-and-train-bootcamp/
 - Recommendation: use one-week everywhere (matches body, FAQ "full week of bootcamp", services card, and reviews). Fixed in repo meta description and `public/llms.txt`; `public/llms.txt` was kept curated because `seoagent llms` regenerated stale live snippets.
 
-### 4. [High] Homepage plays five autoplay videos; mobile loads ~8.1 MB of video before scrolling (fixed in repo, pending deploy)
+### 4. [High] Homepage plays five autoplay videos; mobile loads ~8.1 MB of video before scrolling (fixed and deployed 2026-12-21)
 
 **Confirmed** · Evidence: Playwright production-build run of `https://campbellk9s.com/` equivalent local build, 2026-12-21 — mobile 390×844: 28 requests, 8.14 MB transfer in first 4 s, 13 video requests, all five videos playing (`ck9-header-5.mp4`, `woody-path.mp4`, `river-dogs.mp4`, `boot-camp-pack.mp4`, `swimming-dog.mp4`); desktop 1440×1000: 18.17 MB transfer, 14 video requests. Live source files total 56 MB (`ck9-header-5` 12 MB, `river-dogs` 17 MB, `swimming-dog` 14 MB, `boot-camp-pack` 6.2 MB, `woody-path` 5.3 MB).
 
 - URL: https://campbellk9s.com/
 - Recommendation: poster-first hero, no video on small screens/reduced-motion/save-data; lazy-load below-fold videos near viewport; compress source videos. Done in repo: created `/video/*-720.mp4` or `-960.mp4` + `.webp` posters; hero video 12 MB → 3.9 MB, inline videos 17→3.2 MB, 6.2→2.6 MB, 14→1.9 MB, 5.3→2.9 MB; `InlineVideo.astro` now preloads none and plays only when near viewport; mobile initial run shows 0 videos playing and poster images only (735 KB total transfer).
 
-### 5. [High] Horizontal overflow at tablet and small desktop widths (fixed in repo, pending deploy)
+### 5. [High] Horizontal overflow at tablet and small desktop widths (fixed and deployed 2026-12-21)
 
 **Confirmed** · Evidence: live Playwright checks 2026-12-21 — at 768 px: `innerWidth=768`, `scrollWidth=841`; at 1024 px: `innerWidth=1024`, `scrollWidth=1038`. Offenders: desktop nav links + Contact CTA at 768 (overlaps/overflows), and footer email `k9campbellmatt@gmail.com` in a 2-column span at 768/1024.
 
 - URL: https://campbellk9s.com/ (shared header/footer on all pages)
 - Recommendation: switch full nav to `lg` breakpoint; give footer a 2-column tablet layout and a 3-column Direct column on desktop; allow email to break. Fixed in repo; verified 0 horizontal overflow across 17 page types at 390, 768, 1024, and 1440 px.
 
-### 6. [High] Low-contrast text across the design system (fixed in repo, pending deploy)
+### 6. [High] Low-contrast text across the design system (fixed and deployed 2026-12-21)
 
 **Confirmed** · Evidence: live HTML/CSS classes + computed contrast on tokens: copper `#b87333` on off-white `#faf9f6` = 3.60:1; `brand-primary` at 45% on off-white = 2.84:1; at 55% = 3.83:1; placeholder at 35% = 2.20:1; light text at 45% on navy = 4.25:1. Used on captions, price labels, form placeholders, footer legal, and decorative numbers.
 
 - Recommendation: add separate accent text tokens that meet 4.5:1. Done in repo: `--color-brand-accent-ink: #9c5a1e` (5.12:1 on off-white), `--color-brand-accent-light: #d99a52` (7.09:1 on navy); muted text raised to `/65` on light (5.28:1) and `/60` on dark (6.58:1); all non-club `src/` classes updated. Club pages with in-progress staged edits were left untouched apart from shared header/footer.
 
-### 7. [High] Orphan page: `/e-collar-training-tips/` has zero inbound internal links (fixed in repo, pending deploy)
+### 7. [High] Orphan page: `/e-collar-training-tips/` has zero inbound internal links (fixed and deployed 2026-12-21)
 
 **Confirmed** · Evidence: internal-link analysis of 26 sitemap URLs and built HTML, 2026-12-21 — 0 inbound internal links to `/e-collar-training-tips/` anywhere in nav, footer, FAQ, glossary, or posts; it is in the live sitemap (Evidence: `evidence.md § sitemap.xml (Confirmed)`).
 
@@ -84,27 +84,28 @@ Crawled https://campbellk9s.com live on 2026-12-21. **29 of 30 discovered URLs w
 
 ## Medium
 
-- [ ] **Blog meta descriptions are auto-generated excerpts, cut mid-sentence and up to 346 characters (fixed in repo, pending deploy)** (Confirmed)
-- [ ] **Team meta description calls Joe "Joe Campbell"; his surname is Bergeron (fixed in repo, pending deploy)** (Confirmed)
+- [x] **Blog meta descriptions are auto-generated excerpts, cut mid-sentence and up to 346 characters (fixed and deployed)** (Confirmed)
+- [x] **Team meta description calls Joe "Joe Campbell"; his surname is Bergeron (fixed and deployed)** (Confirmed)
 - [ ] **Overnight boarding service-model wording conflicts across pages (llms neutralized in repo; owner confirmation needed)** (Confirmed)
-- [ ] **Member home `/clearer-dogs-club/home/` is indexable and in the sitemap (fixed in repo, pending deploy)** (Confirmed)
-- [ ] **`robots.txt` gives conflicting instructions for AI crawlers (local policy aligned in repo; Cloudflare edge policy authoritative)** (Confirmed)
-- [ ] **`https://www.campbellk9s.com/` serves 200 instead of redirecting to apex canonical host, splitting 90d organic performance (21 clicks/649 impressions) and old www sitemap is still submitted (middleware added in repo, pending deploy)** (Confirmed)
-- [ ] **OKF bundle missing live; filled and mirrored in repo (pending deploy)** (Confirmed)
+- [x] **Member home `/clearer-dogs-club/home/` is indexable and in the sitemap (fixed and deployed)** (Confirmed)
+- [ ] **`robots.txt` gives conflicting instructions for AI crawlers (deployed; edge cache expires within 1h; cache-buster shows corrected policy)** (Confirmed)
+- [x] **`https://www.campbellk9s.com/` serves 200 instead of redirecting to apex canonical host, splitting 90d organic performance (21 clicks/649 impressions) and old www sitemap is still submitted (deployed; 301 verified live)** (Confirmed)
+- [x] **OKF bundle missing live; filled and mirrored in repo (live 200 verified)** (Confirmed)
 - [ ] **GA4 key events are misconfigured: six non-conversion events are marked as key events while `contactFormSubmit` and `scholarshipFormSubmit` are not; `purchase` has 0 events** (Confirmed)
-- [ ] **4 of 26 sitemap URLs are not indexed: `/blog/your-small-dog-is-still-a-dog/`, `/dog-aggression-training-tips/`, `/dog-behavior-modification/`, `/dog-training-scholarship-new-england/`** (Confirmed)
+- [ ] **4 of 25 sitemap URLs are not indexed: `/blog/your-small-dog-is-still-a-dog/` and `/dog-aggression-training-tips/` are "Discovered - currently not indexed"; `/dog-behavior-modification/` and `/dog-training-scholarship-new-england/` are "URL is unknown to Google"** (Confirmed)
+- [ ] **Old `https://www.campbellk9s.com/sitemap.xml` remains submitted in GSC** (Confirmed)
 - [ ] **`cms.campbellk9s.com` WordPress is indexable with self-canonicals, competing with the main blog** (Confirmed)
 - [ ] **Brand/local SERP confusion: `campbell k9's reviews` gets 195 impressions/0 clicks while competitor names `campbell k9 university & daycare` (292 impr) and `campbells canine training` (242 impr) earn impressions** (Confirmed)
-- [ ] **E-collar guide earns 174 impressions/90d (141 in last 28d) at avg pos 29.0 with 0 clicks; expanded how-to + FAQ + schema added in repo (pending deploy)** (Confirmed)
+- [x] **E-collar guide earns 174 impressions/90d (141 in last 28d) at avg pos 29.0 with 0 clicks; expanded how-to + FAQ + schema added in repo (expanded and deployed)** (Confirmed)
 
-### 8. [Medium] Blog meta descriptions are auto-generated excerpts, cut mid-sentence and up to 346 characters (fixed in repo, pending deploy)
+### 8. [Medium] Blog meta descriptions are auto-generated excerpts, cut mid-sentence and up to 346 characters (fixed and deployed 2026-12-21)
 
 **Confirmed** · Evidence: `evidence.md § /blog/the-best-dog-training-eventually-becomes-invisible` — 331-char description ending "And [&#38;hellip;]"; § `/blog/your-dog-probably-doesnt-need-more-training-they-need-less` — 346 chars ending "And here's [&#38;hellip;]"; § `/blog/campbell-k9s-pro-tip-stop-teaching-your-dog-to-anticipate` — 300 chars ending "But there's a big difference between a dog [&#38;hellip;]"; § `/blog/your-small-dog-is-still-a-dog` — 310 chars ending "We recognize a [&#38;hellip;]". Only `/blog/participation-trophy-dog-training-earned-affection` (153 chars) was usable.
 
 - URLs: https://campbellk9s.com/blog/campbell-k9s-pro-tip-stop-teaching-your-dog-to-anticipate/, https://campbellk9s.com/blog/the-best-dog-training-eventually-becomes-invisible/, https://campbellk9s.com/blog/your-dog-probably-doesnt-need-more-training-they-need-less/, https://campbellk9s.com/blog/your-small-dog-is-still-a-dog/
 - Recommendation: per-post descriptions (140–155 chars) plus a clean fallback. Done in repo in `src/lib/wordpress.ts`; verified all 5 built post descriptions are 132–154 chars with no `[&hellip;]`.
 
-### 9. [Medium] Team meta description calls Joe "Joe Campbell"; his surname is Bergeron (fixed in repo, pending deploy)
+### 9. [Medium] Team meta description calls Joe "Joe Campbell"; his surname is Bergeron (fixed and deployed 2026-12-21)
 
 **Confirmed** · Evidence: `evidence.md § /our-team/` — meta description "Meet Matt, Mary, and Joe Campbell"; live page body fetches 2026-12-21 show "Joe Bergeron" (2 body mentions; 4 "Joe Campbell" occurrences are meta/OG/JSON-LD copies of the same meta description).
 
@@ -118,7 +119,7 @@ Crawled https://campbellk9s.com live on 2026-12-21. **29 of 30 discovered URLs w
 - URL: https://campbellk9s.com/dog-sitting-rhode-island/
 - Recommendation: confirm with the owner whether overnight care happens in the trainer's home, the client's home, or both, then align the services card, sitting page, contact option label, and llms.txt. Repo `public/llms.txt` now uses neutral wording ("in a calm, structured home environment"); visible services copy is unchanged pending confirmation.
 
-### 11. [Medium] Member home `/clearer-dogs-club/home/` is indexable and in the sitemap (fixed in repo, pending deploy)
+### 11. [Medium] Member home `/clearer-dogs-club/home/` is indexable and in the sitemap (fixed and deployed 2026-12-21)
 
 **Confirmed** · Evidence: `evidence.md § /clearer-dogs-club/home/` — HTTP 200, 534 body words, no `noindex`; `evidence.md § sitemap.xml` — 26 sitemap URLs include it. It is a signed-in member area and has no inbound links.
 
@@ -168,12 +169,19 @@ Crawled https://campbellk9s.com live on 2026-12-21. **29 of 30 discovered URLs w
 - URL: https://campbellk9s.com/
 - Likely contributing causes (not yet isolated): brand/competitor confusion, www duplicate host, indexable CMS/legacy subdomains, and weak non-brand content depth. Recommendation: deploy the repo fixes, monitor `campbell k9` position/clicks weekly, fix www/blog/CMS duplicates, optimize Google Business Profile/reviews, and build non-brand e-collar/board-and-train service depth. See `.seoagent/audit/analytics.md`.
 
-### 21. [Medium] 4 of 26 sitemap URLs are not indexed
+### 21. [Medium] 4 of 25 sitemap URLs are not indexed
 
-**Confirmed** · Evidence: `.seoagent/audit/indexing.md` — URL Inspection API verdicts: 22 PASS, 4 NEUTRAL: `https://campbellk9s.com/blog/your-small-dog-is-still-a-dog/` (URL is unknown to Google), `https://campbellk9s.com/dog-aggression-training-tips/` (URL is unknown to Google), `https://campbellk9s.com/dog-behavior-modification/` (Discovered - currently not indexed), `https://campbellk9s.com/dog-training-scholarship-new-england/` (Discovered - currently not indexed).
+**Confirmed** · Evidence: `.seoagent/audit/indexing.md` — post-deploy URL Inspection (25 URLs): **21 PASS, 4 NEUTRAL**: `https://campbellk9s.com/blog/your-small-dog-is-still-a-dog/` (Discovered - currently not indexed), `https://campbellk9s.com/dog-aggression-training-tips/` (Discovered - currently not indexed), `https://campbellk9s.com/dog-behavior-modification/` (URL is unknown to Google), `https://campbellk9s.com/dog-training-scholarship-new-england/` (URL is unknown to Google). Member home was removed from the sitemap and is now noindex.
 
 - URLs: https://campbellk9s.com/blog/your-small-dog-is-still-a-dog/, https://campbellk9s.com/dog-aggression-training-tips/, https://campbellk9s.com/dog-behavior-modification/, https://campbellk9s.com/dog-training-scholarship-new-england/
-- Recommendation: internal links added in repo (FAQ, glossary, related posts) for all four; after deploy request indexing for each in GSC, then re-inspect. Also consolidate www versions via 301.
+- Recommendation: internal links are live (FAQ, glossary, related posts) and the apex sitemap was resubmitted via GSC API (204; lastSubmitted 2026-12-21T17:40:47Z). Search Console API has no request-indexing endpoint, so click **Request indexing** for each URL in the GSC UI, then re-inspect after Google crawls.
+
+### 25. [Medium] Old `https://www.campbellk9s.com/sitemap.xml` remains submitted in Search Console
+
+**Confirmed** · Evidence: GSC Sitemaps API (2026-12-21): apex `sitemap-index.xml` lastSubmitted 2026-12-21T17:40:47Z, old www `sitemap.xml` lastSubmitted 2025-08-05T17:04:41Z, lastDownloaded 2026-12-14T05:07:21Z. Live www now 301s to apex via deployment `ff1fc885`, but GSC URL Inspection still shows www as "Alternate page with proper canonical tag" (last crawl 2026-12-14, before deploy).
+
+- URL: https://www.campbellk9s.com/sitemap.xml
+- Recommendation: remove the old www sitemap from Search Console after Google recrawls the 301; re-inspect `https://www.campbellk9s.com/` then.
 
 ### 22. [Medium] `cms.campbellk9s.com` WordPress is indexable and duplicates blog content
 
@@ -198,11 +206,11 @@ Crawled https://campbellk9s.com live on 2026-12-21. **29 of 30 discovered URLs w
 
 ## Low
 
-- [ ] **Large team/group images ship oversized (fixed in repo, pending deploy)** (Confirmed)
+- [x] **Large team/group images ship oversized (fixed and deployed)** (Confirmed)
 - [ ] **Service pages are thin for commercial queries; no visible FAQ sections on bootcamp/behavior/boarding** (Confirmed)
 - [ ] **Shop product grid is client-rendered; `/shop/` has only 78 server HTML words** (Confirmed)
 
-### 16. [Low] Large team/group images ship oversized (fixed in repo, pending deploy)
+### 16. [Low] Large team/group images ship oversized (fixed and deployed 2026-12-21)
 
 **Confirmed** · Evidence: repo asset audit — `matt-campbell-about.webp` 987 KB (1320×1320 displayed at 307×307), `mary-campbell-about.webp` 284 KB, `joe-bergeron-about.webp` 116 KB, `groupclass.webp` 560 KB.
 
@@ -265,7 +273,7 @@ GA4 property **500344582 "Campbell K9s"** (stream G-DF93Y2YJV9) and Search Conso
 ## Not verified
 
 - **Core Web Vitals field data:** PageSpeed Insights API quota was exhausted; no CrUX field data. Performance findings are lab measurements from a local production build and source asset sizes.
-- **Live post-deploy state:** all repo fixes (including the new www middleware, e-collar guide expansion, and noindex/sitemap changes) are pending commit + deploy; re-crawl and re-run URL Inspection after deployment.
+- **Live post-deploy state:** deployment `ff1fc885` (commit `8b684e8`) is live. Verified live: homepage metadata/Hero script, sitemap 25 URLs, member-home noindex, OKF 200, corrected llms.txt, e-collar HowTo/FAQPage, `www` 301. Edge-cached `robots.txt` still serves the previous file until its 1-hour max-age expires; a cache-busted fetch shows the corrected policy. Legacy `blog.campbellk9s.com`, `cms.campbellk9s.com`, GA4 key events, and Google Business Profile remain open roadmap items.
 - **Google Business Profile / local pack:** not connected or checked; recommended in roadmap with brand-SERP context.
 - **GTM container internals:** container `GTM-PHL4WNF6` configuration is not accessible; event observations come from live GA4 data. GA4 key-event cleanup requires Editor/Admin access.
 
