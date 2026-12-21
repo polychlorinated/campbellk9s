@@ -66,7 +66,12 @@ Search Console data exists (`sc-domain:campbellk9s.com`). No repositioning misma
 - [x] Performance lab check (local build): mobile initial load no video playback; desktop hero plays only after idle; below-fold videos remain idle until near viewport.
 - [x] GA4 baseline pulled (property 500344582, 28d/90d, channels, pages, events, geography, devices).
 - [x] Deployed commit 8b684e8 (Cloudflare Pages deployment ff1fc885, 2026-12-21); live crawl 29/29 complete, 25 sitemap URLs, www 301 verified, OKF 200, e-collar schema live.
-- [x] Apex sitemap resubmitted via Search Console API (204 success, lastSubmitted 2026-12-21T17:40:47Z).
+- [x] Apex sitemap resubmitted via Search Console API (204 success, lastSubmitted 2026-12-21T17:40:47Z; lastDownloaded 2026-12-21T17:40:49Z).
+- [x] Old www sitemap deleted from GSC (204); only apex sitemap remains.
+- [x] Legacy blog subdomain redirected via Cloudflare Worker `campbellk9s-blog-redirect` (301 verified for /, /post/..., tag URLs).
+- [x] Conversion tracking code deployed (commit fc1d470): `/api/track` live, returns 202 skipped until `GA4_API_SECRET` is configured; hooks live for shop purchase/begin_checkout, club signup, gift purchase.
+- [ ] GA4 Editor/Admin role for service account + Measurement Protocol secret + key-event cleanup (blocked at Viewer role).
+- [ ] `cms.campbellk9s.com` noindex (blocked: Hostinger-hosted WordPress; needs WP admin or .htaccess access).
 - [x] URL Inspection re-run after deployment (25 URLs): 21 PASS, 4 not indexed — `/blog/your-small-dog-is-still-a-dog/` and `/dog-aggression-training-tips/` are now "Discovered - currently not indexed"; `/dog-behavior-modification/` and `/dog-training-scholarship-new-england/` are "URL is unknown to Google". www still shows old canonical verdict (last crawl Dec 14); re-inspect after recrawl.
 - [ ] Request indexing for 4 not-indexed URLs (GSC UI; API has no request-indexing endpoint).
 - [x] GSC baseline pulled (property totals, queries, pages, weekly trend) and URL Inspection for all 26 live sitemap URLs: 22 indexed, 4 not indexed.
