@@ -7,8 +7,8 @@ pages_audited: 29
 pages_discovered: 29
 capture_complete: true
 critical: 0
-high: 2
-medium: 7
+high: 1
+medium: 6
 low: 2
 ---
 
@@ -38,7 +38,7 @@ Crawled https://campbellk9s.com live on 2026-12-21 at 15:27 UTC (incomplete, 29/
 - [x] **Horizontal overflow at tablet and small desktop widths (fixed and deployed)** (Confirmed)
 - [x] **Low-contrast text across the design system (fixed and deployed)** (Confirmed)
 - [x] **Orphan page `/e-collar-training-tips/` has zero inbound internal links (fixed and deployed)** (Confirmed)
-- [ ] **Legacy `blog.campbellk9s.com` 404 subdomain sends 142 sessions/28d (35% of GA4 sessions) and old URLs still fail** (Confirmed)
+- [x] **Legacy `blog.campbellk9s.com` 404 subdomain sends 142 sessions/28d (35% of GA4 sessions) and old URLs still fail** (Confirmed; fixed live 2026-12-21)
 - [ ] **Organic Search sessions fell 65% (138→48) and GSC clicks fell 42% (45→26), with `campbell k9` dropping from avg pos 4.4 to 12.5** (Confirmed)
 
 ### 2. [High] Title tags exceed 60 characters on 8 pages (fixed and deployed 2026-12-21)
@@ -93,7 +93,7 @@ Crawled https://campbellk9s.com live on 2026-12-21 at 15:27 UTC (incomplete, 29/
 - [x] **OKF bundle missing live; filled and mirrored in repo (live 200 verified)** (Confirmed)
 - [ ] **GA4 key events are misconfigured: six non-conversion events are marked as key events while `contactFormSubmit` and `scholarshipFormSubmit` are not; `purchase` has 0 events** (Confirmed)
 - [ ] **4 of 25 sitemap URLs are not indexed: `/blog/your-small-dog-is-still-a-dog/` and `/dog-aggression-training-tips/` are "Discovered - currently not indexed"; `/dog-behavior-modification/` and `/dog-training-scholarship-new-england/` are "URL is unknown to Google"** (Confirmed)
-- [ ] **Old `https://www.campbellk9s.com/sitemap.xml` remains submitted in GSC** (Confirmed)
+- [x] **Old `https://www.campbellk9s.com/sitemap.xml` remains submitted in GSC** (Confirmed; fixed live 2026-12-21)
 - [ ] **`cms.campbellk9s.com` WordPress is indexable with self-canonicals, competing with the main blog** (Confirmed)
 - [ ] **Brand/local SERP confusion: `campbell k9's reviews` gets 195 impressions/0 clicks while competitor names `campbell k9 university & daycare` (292 impr) and `campbells canine training` (242 impr) earn impressions** (Confirmed)
 - [x] **E-collar guide earns 174 impressions/90d (141 in last 28d) at avg pos 29.0 with 0 clicks; expanded how-to + FAQ + schema added in repo (expanded and deployed)** (Confirmed)
@@ -153,14 +153,14 @@ Crawled https://campbellk9s.com live on 2026-12-21 at 15:27 UTC (incomplete, 29/
 **Confirmed** · Evidence: GA4 Admin API `properties/500344582/keyEvents` (2026-12-21) and GA4 Data API event report. Custom key events include `page_view`, `session_start`, `first_visit`, `scroll`, `user_engagement`, and `click` alongside `generate_lead` and `purchase`. In the last 28d, raw `keyEvents` = 587, of which page_view 190, session_start 128, first_visit 105, user_engagement 100, scroll 48, click 6. Real event counts: `generate_lead` 7 (6 users), `contactFormSubmit` 3 (3 users), `purchase` 0. `contactFormSubmit` and `scholarshipFormSubmit` are not key events.
 
 - URL: GA4 property https://analytics.google.com/ (property 500344582; stream G-DF93Y2YJV9; GTM container GTM-PHL4WNF6)
-- Recommendation: unmark the six non-conversion events; mark only real conversions (`generate_lead` or `contactFormSubmit`, not both unless intentionally tracked separately; `scholarshipFormSubmit`; `purchase`). Add purchase/club signup tracking via Square webhook or Measurement Protocol, and add bot/data filters (see `.seoagent/audit/analytics.md`). Not changed (service account is GA4 Viewer; requires Editor/Admin in GA4).
+- Recommendation: unmark the six non-conversion events; mark real conversions (`contactFormSubmit`, `scholarshipFormSubmit`, `purchase`, and new `club_signup`); remove duplicate/unused `generate_lead`, `close_convert_lead`, `qualify_lead`; add bot/data filters. **Blocked:** service account has GA4 Viewer role; `POST/DELETE` key-event calls return 403. Conversion tracking code added in repo (pending deploy): `/api/track` uses GA4 Measurement Protocol with `GA4_API_SECRET`; shop purchase fires `purchase` after verified Square resolve; club activation fires `club_signup`; gift checkout fires `purchase`; shop Buy fires `begin_checkout`. Needs GA4 Editor role to create key events + Measurement Protocol secret, then set `GA4_API_SECRET` in Cloudflare Pages.
 
 ### 19. [High] Legacy `blog.campbellk9s.com` 404 subdomain receives 142 sessions in 28 days
 
 **Confirmed** · Evidence: live fetch 2026-12-21 — `https://blog.campbellk9s.com/` returns HTTP 404 (GoHighLevel origin headers `x-ghl-serve-region: us`); GSC URL Inspection: "Not found (404)", last crawl 2026-08-30. GA4 28d: `blog.campbellk9s.com` = **142 sessions / 142 users** (34.8% of all GA4 sessions), 7.7% engagement, 3.0s avg session; 118 on `/` plus legacy paths `/start-here/tag/...`, `/post/maverick-off-leash-recall-training`. Previous 28d: 11 sessions.
 
 - URL: https://blog.campbellk9s.com/
-- Recommendation: add a Cloudflare/GHL 301 mapping legacy blog paths to the closest `https://campbellk9s.com/blog/` URL (or at minimum all paths to the journal), and stop the legacy host from sending GA4 traffic. Not in this repo (separate GoHighLevel/Cloudflare host).
+- **Fixed live 2026-12-21:** deployed Cloudflare Worker `campbellk9s-blog-redirect` with route `blog.campbellk9s.com/*`; source saved in `cloudflare/blog-redirect-worker/`. Verified: `/`, `/post/maverick-off-leash-recall-training`, and `/start-here/tag/dog%20training` all return `301` → `https://campbellk9s.com/blog/`. Legacy host no longer serves a 404 or records 404 sessions.
 
 ### 20. [High] Organic Search sessions fell 65% and brand query `campbell k9` lost position
 
@@ -181,7 +181,7 @@ Crawled https://campbellk9s.com live on 2026-12-21 at 15:27 UTC (incomplete, 29/
 **Confirmed** · Evidence: GSC Sitemaps API (2026-12-21): apex `sitemap-index.xml` lastSubmitted 2026-12-21T17:40:47Z, old www `sitemap.xml` lastSubmitted 2025-08-05T17:04:41Z, lastDownloaded 2026-12-14T05:07:21Z. Live www now 301s to apex via deployment `ff1fc885`, but GSC URL Inspection still shows www as "Alternate page with proper canonical tag" (last crawl 2026-12-14, before deploy).
 
 - URL: https://www.campbellk9s.com/sitemap.xml
-- Recommendation: remove the old www sitemap from Search Console after Google recrawls the 301; re-inspect `https://www.campbellk9s.com/` then.
+- **Fixed live 2026-12-21:** old www sitemap removed via Search Console API (`DELETE` 204). GSC Sitemaps API now lists only `https://campbellk9s.com/sitemap-index.xml` (lastSubmitted 2026-12-21T17:40:47Z, lastDownloaded 2026-12-21T17:40:49Z). Re-inspect www after Google recrawls the 301.
 
 ### 22. [Medium] `cms.campbellk9s.com` WordPress is indexable and duplicates blog content
 

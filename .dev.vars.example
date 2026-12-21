@@ -86,6 +86,13 @@ SUPABASE_URL=
 SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
 
+# --- Conversions (/api/track) ---
+# GA4 Measurement Protocol secret for the Campbell K9s web stream
+# (GA4 Admin → Data streams → Web → Measurement Protocol API secrets).
+# Stream measurement ID defaults to G-DF93Y2YJV9; override if it changes.
+GA4_API_SECRET=
+# GA4_MEASUREMENT_ID=G-DF93Y2YJV9
+
 # --- Club emails (/api/email/*) ---
 
 # Resend API key (resend.com → API Keys) — also used for Supabase Auth

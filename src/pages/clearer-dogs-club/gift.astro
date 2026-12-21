@@ -397,10 +397,13 @@ const paypalClientId =
         );
       }
 
+      let currentTotal = 0;
+
       function updateSummary() {
         const base = TERMS[state.term] * state.count;
         const discount = base * 0.2;
         const total = base - discount;
+        currentTotal = total;
 
         giftsLabel.textContent =
           "Gifts — " + state.term + " months × " + state.count;
@@ -570,6 +573,32 @@ const paypalClientId =
                 return;
               }
               const gifts = Array.isArray(result.gifts) ? result.gifts : [];
+              const track = (window as Window & {
+                ck9Track?: (
+                  event: string,
+                  params?: Record<string, unknown>
+                ) => void;
+              }).ck9Track;
+              if (typeof track === "function") {
+                track("purchase", {
+                  transaction_id: data.orderID,
+                  value: currentTotal,
+                  currency: "USD",
+                  items: [
+                    {
+                      item_id: "clearer-dogs-club-gift",
+                      item_name:
+                        "Clearer Dogs Club gift membership (" +
+                        state.term +
+                        " months)",
+                      price: state.count
+                        ? currentTotal / state.count
+                        : currentTotal,
+                      quantity: state.count,
+                    },
+                  ],
+                });
+              }
               instructionsText.textContent = buildInstructions(gifts);
               if (state.sendMode === "later") {
                 const when = new Date(state.sendDate + "T09:00:00");

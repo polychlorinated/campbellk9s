@@ -281,7 +281,7 @@ const serializedStoreGraph = JSON.stringify(storeGraph).replace(/</g, "\\u003c")
               ${product.variations
                 .map(
                   (v) =>
-                    `<option value="${esc(v.id)}"${v.sellable ? "" : " disabled"}>${esc(
+                    `<option value="${esc(v.id)}" data-price="${v.price.amount}" data-currency="${esc(v.price.currency)}" data-name="${esc(product.name + (v.name ? " (" + v.name + ")" : ""))}"${v.sellable ? "" : " disabled"}>${esc(
                       v.name || "Standard"
                     )} — ${currency(v.price.amount, v.price.currency)}${v.sellable ? "" : " (sold out)"}</option>`
                 )
@@ -302,7 +302,7 @@ const serializedStoreGraph = JSON.stringify(storeGraph).replace(/</g, "\\u003c")
             ${variations}
             ${
               sellable.length > 0
-                ? `<button type="button" data-buy data-variation-id="${esc(sellable[0].id)}" class="inline-flex items-center gap-3 bg-brand-accent px-6 py-3 text-sm font-medium uppercase tracking-[0.18em] text-brand-primary transition-all duration-300 hover:bg-brand-primary hover:text-brand-bg disabled:cursor-not-allowed disabled:opacity-60">Buy &rarr;</button>`
+                ? `<button type="button" data-buy data-variation-id="${esc(sellable[0].id)}" data-item-id="${esc(product.id)}" data-item-name="${esc(product.name + (sellable[0].name ? " (" + sellable[0].name + ")" : ""))}" data-value="${sellable[0].price.amount}" data-currency="${esc(sellable[0].price.currency)}" class="inline-flex items-center gap-3 bg-brand-accent px-6 py-3 text-sm font-medium uppercase tracking-[0.18em] text-brand-primary transition-all duration-300 hover:bg-brand-primary hover:text-brand-bg disabled:cursor-not-allowed disabled:opacity-60">Buy &rarr;</button>`
                 : `<span class="caption self-center text-brand-primary/65">Sold out</span>`
             }
           </div>
@@ -328,6 +328,25 @@ const serializedStoreGraph = JSON.stringify(storeGraph).replace(/</g, "\\u003c")
         if (!res.ok || !data.url) {
           throw new Error(data.error || "Checkout is unavailable right now");
         }
+        const track = (window as Window & {
+          ck9Track?: (event: string, params?: Record<string, unknown>) => void;
+        }).ck9Track;
+        if (typeof track === "function") {
+          const value = Number(btn.dataset.value || 0) / 100;
+          const itemName = btn.dataset.itemName || "Store item";
+          track("begin_checkout", {
+            currency: btn.dataset.currency || "USD",
+            value,
+            items: [
+              {
+                item_id: btn.dataset.itemId || "",
+                item_name: itemName,
+                price: value,
+                quantity: 1,
+              },
+            ],
+          });
+        }
         window.location.href = data.url;
       } catch (err) {
         btn.disabled = false;
@@ -352,8 +371,16 @@ const serializedStoreGraph = JSON.stringify(storeGraph).replace(/</g, "\\u003c")
             .closest("article")
             ?.querySelector<HTMLButtonElement>("[data-buy]");
           if (btn) {
+            const option = select.selectedOptions[0];
             btn.dataset.variationId = select.value;
             btn.disabled = select.selectedOptions.length === 0;
+            if (option) {
+              btn.dataset.value = option.dataset.price || btn.dataset.value || "0";
+              btn.dataset.currency =
+                option.dataset.currency || btn.dataset.currency || "USD";
+              btn.dataset.itemName =
+                option.dataset.name || btn.dataset.itemName || "Store item";
+            }
           }
         });
       });
@@ -421,6 +448,32 @@ const serializedStoreGraph = JSON.stringify(storeGraph).replace(/</g, "\\u003c")
             note.textContent = "A receipt is on its way.";
             downloadsEl?.replaceWith(note);
             return;
+          }
+          const purchase = data?.purchase;
+          if (purchase && purchase.transaction_id) {
+            const trackKey = `ck9_purchase_${purchase.transaction_id}`;
+            let tracked = false;
+            try {
+              tracked = Boolean(sessionStorage.getItem(trackKey));
+            } catch {
+              // Storage blocked — still track once on this page view.
+            }
+            if (!tracked) {
+              const track = (window as Window & {
+                ck9Track?: (
+                  event: string,
+                  params?: Record<string, unknown>
+                ) => void;
+              }).ck9Track;
+              if (typeof track === "function") {
+                track("purchase", purchase);
+                try {
+                  sessionStorage.setItem(trackKey, "1");
+                } catch {
+                  // ignore storage errors
+                }
+              }
+            }
           }
           for (const file of files) {
             const a = document.createElement("a");

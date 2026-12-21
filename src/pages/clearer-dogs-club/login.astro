@@ -543,6 +543,34 @@ const siteUrl = "https://campbellk9s.com";
           const data = await res.json();
           if (res.ok && data.ok) {
             localStorage.setItem("cdc_sub_id", subId);
+            const trackKey = "cdc_signup_tracked_" + subId;
+            let tracked = false;
+            try {
+              tracked = Boolean(localStorage.getItem(trackKey));
+            } catch {
+              // Storage blocked — proceed with a single page-view track.
+            }
+            if (!tracked) {
+              const track = (window as Window & {
+                ck9Track?: (
+                  event: string,
+                  params?: Record<string, unknown>
+                ) => void;
+              }).ck9Track;
+              if (typeof track === "function") {
+                track("club_signup", {
+                  transaction_id: subId,
+                  value: 29,
+                  currency: "USD",
+                  plan: data.plan || "Clearer Dogs Club",
+                });
+                try {
+                  localStorage.setItem(trackKey, "1");
+                } catch {
+                  // ignore storage errors
+                }
+              }
+            }
           }
         } catch {
           // claim retried on next visit — proceed to home regardless

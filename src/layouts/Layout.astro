@@ -221,6 +221,23 @@ const serializedGraph = JSON.stringify(graph).replace(/</g, "\\u003c");
     <link rel="icon" type="image/png" href="/ck9-icon-red-blue.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" set:html={serializedGraph}></script>
+    <script is:inline>
+      window.ck9Track = function (event, params) {
+        try {
+          var body = JSON.stringify(Object.assign({ event: event }, params || {}));
+          if (navigator.sendBeacon) {
+            var blob = new Blob([body], { type: "application/json" });
+            if (navigator.sendBeacon("/api/track", blob)) return;
+          }
+          fetch("/api/track", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: body,
+            keepalive: true,
+          }).catch(function () {});
+        } catch (_) {}
+      };
+    </script>
     <script>
       (function (w, d, s, l, i) {
         w[l] = w[l] || [];

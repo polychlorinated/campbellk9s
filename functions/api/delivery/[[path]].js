@@ -209,7 +209,23 @@ async function resolveOrderIdUncached(env, orderId, expirySeconds) {
     }
   }
   files.sort((a, b) => pdfFirst(a.key, b.key));
-  return { files };
+
+  const total = order.total_money;
+  const purchase = {
+    transaction_id: order.id || orderId,
+    value: total?.amount != null ? total.amount / 100 : 0,
+    currency: total?.currency || "USD",
+    items: lineItems.map((li) => ({
+      item_id: li.catalog_object_id || "",
+      item_name: li.name || "Clearer Dogs eBook",
+      quantity: Math.max(1, Number(li.quantity) || 1),
+      ...(li.base_price_money?.amount != null
+        ? { price: li.base_price_money.amount / 100 }
+        : {}),
+    })),
+  };
+
+  return { files, purchase };
 }
 
 async function handleResolve(request, env) {
@@ -245,7 +261,7 @@ async function handleResolve(request, env) {
       const token = env.SQUARE_ACCESS_TOKEN;
       if (!token) throw new Error("SQUARE_ACCESS_TOKEN is not configured");
       const cached = cacheGet(paymentId);
-      if (cached) return cached;
+      if (cached) return json(cached);
       const payRes = await fetch(
         `${baseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}`,
         { headers: squareHeaders(env) }
@@ -256,17 +272,17 @@ async function handleResolve(request, env) {
       if (!payment || payment.status !== "COMPLETED") {
         const result = { files: [], reason: "payment not completed" };
         cacheSet(paymentId, result);
-        return result;
+        return json(result);
       }
       targetOrderId = payment.order_id;
       if (!targetOrderId) {
         const result = { files: [], reason: "no order attached" };
         cacheSet(paymentId, result);
-        return result;
+        return json(result);
       }
       const result = await resolveOrderId(env, targetOrderId, expirySeconds);
       cacheSet(paymentId, result);
-      return result;
+      return json(result);
     }
 
     if (!/^[A-Za-z0-9_-]{4,}$/.test(targetOrderId)) {
