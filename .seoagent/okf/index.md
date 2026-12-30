@@ -13,7 +13,7 @@ Campbell K9s is a small, by-appointment dog training business serving Greater Bo
 - Website: https://campbellk9s.com/
 - Contact: k9campbellmatt@gmail.com · (401) 480-9471
 - Service area: Boston, Waltham, Foxborough, Providence, Newport, Block Island, Westerly, and Mystic
-- Instagram: https://www.instagram.com/campbell_k9s · TikTok: https://www.tiktok.com/@campbell_k9s · Facebook: https://www.facebook.com/campbellk9s
+- Instagram: https://www.instagram.com/campbell_k9s · TikTok: https://www.tiktok.com/@campbellk_9s · YouTube: http://www.youtube.com/@campbell_k9s · Facebook: https://www.facebook.com/campbellk9s
 
 ## Services
 

@@ -39,5 +39,6 @@ Boston, MA · Providence, RI · Newport, RI · coastal Rhode Island and southeas
 
 ## Social
 - Instagram: https://www.instagram.com/campbell_k9s
-- TikTok: https://www.tiktok.com/@campbell_k9s
+- TikTok: https://www.tiktok.com/@campbellk_9s
+- YouTube: http://www.youtube.com/@campbell_k9s
 - Facebook: https://www.facebook.com/campbellk9s
