@@ -143,20 +143,6 @@ const faqs = [
     </div>
   </section>
 
-  <!-- Founding member banner -->
-  <section
-    id="founding-banner"
-    class="relative bg-brand-accent text-brand-primary"
-    aria-label="Founding member offer">
-    <div class="mx-auto max-w-7xl px-6 py-5 sm:px-10 lg:px-16">
-      <p class="caption">Founding Members</p>
-      <p class="mt-1 text-base font-medium leading-snug sm:text-lg">
-        Everyone who joins in November 2026 becomes a Founding Member of
-        Clearer Dogs Club — and keeps the title for life.
-      </p>
-    </div>
-  </section>
-
   <!-- Benefits -->
   <section class="relative bg-brand-bg" aria-labelledby="benefits-heading">
     <div class="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-36">
@@ -501,14 +487,4 @@ const faqs = [
       .render("#paypal-button-container-annual");
   </script>
 
-  <!-- Hide founding banner after November 2026 -->
-  <script is:inline>
-    (() => {
-      const banner = document.getElementById("founding-banner");
-      const cutoff = new Date("2026-12-01T00:00:00");
-      if (banner && new Date() >= cutoff) {
-        banner.remove();
-      }
-    })();
-  </script>
 </Layout>
